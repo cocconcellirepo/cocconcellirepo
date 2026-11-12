@@ -13,8 +13,7 @@ Each step is a folder with its own README: what it does, why each choice was mad
 | [3. Trajectory](03_trajectory) | pseudotime across the five timepoints, one map per genotype, with a numbered path computed from the principal graph; slingshot curves inside T0-T2 | monocle3, slingshot, igraph, ggrepel |
 | [4. Regulatory elements](04_tCRE_SCAFE) | transcribed cis-regulatory elements from the 5′ signal, a common set for all samples, and maps built on regulatory elements only | SCAFE, scran, batchelor |
 | [5. RNA velocity](05_rna_velocity) | spliced / unspliced counts, one dynamical model per sample, arrows on UMAP_A and t-SNE, velocity pseudotime and latent time | velocyto, scVelo, velociraptor |
-
-Still to add: allele-specific expression.
+| [6. Allele-specific expression](06_allele_specific) | wild-type and mutant *SOX2* transcripts counted separately at the mutated base, molecules deduplicated by UMI | pysam |
 
 ## Reading the results
 
@@ -27,7 +26,8 @@ library effects: differences between samples are read as descriptive, not tested
 config.R        paths and sample table, used by all the R scripts
 samples.csv     labels and expected doublet rate of each library
 requirements.txt  Python packages for steps 2 and 5
-01_preprocessing/  02_celltypist/  03_trajectory/  04_tCRE_SCAFE/  05_rna_velocity/    README, scripts/, figures/
+01_preprocessing/  02_celltypist/  03_trajectory/  04_tCRE_SCAFE/  05_rna_velocity/
+06_allele_specific/                                  README, scripts/, figures/
 ```
 
 Raw data and large objects are not included. All the scripts are run from this folder.
