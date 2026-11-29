@@ -15,6 +15,8 @@ cells of the two runs sit as two islands with no bridge, and a pseudotime that c
 measures a distance that has no meaning.
 
 Each run therefore gets its own map, so that only days that share a run are compared.
+A correction of the run with Harmony does not bridge the gap either: see
+[the sensitivity analysis](#sensitivity-analysis-harmony-on-the-sequencing-run) below.
 
 ## Pipeline
 
@@ -98,6 +100,90 @@ the monocle3 maps put them in separate spaces.
 | Day 5 | <img src="figures/T1_pseudotime_UMAP_A.png" width="400"> | <img src="figures/T1_pseudotime_tSNE.png" width="400"> |
 | Day 8 | <img src="figures/T2_pseudotime_UMAP_A.png" width="400"> | <img src="figures/T2_pseudotime_tSNE.png" width="400"> |
 
+## Sensitivity analysis: Harmony on the sequencing run
+
+*Work in progress and exploratory: the joint map and its Harmony correction are still being studied, and the
+labels used here are being updated (see [step 2](../02_celltypist)).*
+
+The maps above keep the two runs apart on purpose. To see how much of the picture depends on that
+choice, the five days of each genotype were put in one joint map (`scripts/monocle3_joint_map.R`: the five
+libraries merged without integration, 2,000 variable genes, 30 PCs) and the 30 PCs were corrected with Harmony
+(Korsunsky et al. 2019, *Nat Methods* 16:1289-1296, doi:10.1038/s41592-019-0619-0), with the
+sequencing run as the only covariate. Here the batch is the run, days 0-8 against days 13-20 on two
+rounds of differentiation; CTT and PAT are never in the same map.
+
+```
+joint map of one genotype (T0-T4, no integration, 30 PCs)
+ ├── uncorrected 30 PCs ──┐
+ └── Harmony (run) ───────┤
+                          ├── UMAP, same function and seed ── run mixing of the neighbours
+                          └── monocle3 graph + pseudotime, root = T0 stem cells
+corrected UMAP ── slingshot, all five days
+```
+
+| Choice | What | Why |
+|---|---|---|
+| Input | the 30 PCs of the joint map of one genotype | the PCA the uncorrected joint map is built on, so the correction is the only change |
+| Covariate | `vars_use = "run"`: run 1 = days 0, 5, 8; run 2 = days 13, 20 | the run is the split that separates the cells in the merged map |
+| Parameters | Harmony 2.0.5, all defaults | a first check, with nothing tuned toward a wanted result |
+| UMAP | `uwot::umap` (30 neighbours, `min_dist` 0.3, cosine) on the corrected and on the uncorrected PCs, same seed | the two maps differ only by the correction; the Seurat UMAP stored in the object is not used |
+| Run mixing | for each cell, the fraction of its 29 nearest neighbours in PC space that come from the other run | an ad hoc summary; the standard alternatives are kBET (Büttner et al. 2019, *Nat Methods* 16:43-49) and the LISI score introduced in the Harmony paper |
+| Pseudotime | monocle3 `cluster_cells`, `learn_graph(use_partition = FALSE)`, root = the graph node closest to most of the day-0 stem cells, on each of the two UMAPs | the same settings on both maps, so a change in the order of the cells comes from the correction |
+| Identities | CellTypist `type` of the two retrained models | the labels used for the root and for the colours |
+| Slingshot | curves fitted on the two coordinates of the corrected UMAP; groups = CellTypist identity, split by run when it has at least 20 cells in both runs (e.g. NSC (T0-T2) and NSC (T3-T4)); root = stem cells; groups below 20 cells left out | the same input as monocle3, so the two methods are compared on one map. Unlike the slingshot of the early days above, these curves are fitted on a UMAP, not on PCs |
+
+**What the correction changes**
+
+| | CTT uncorrected | CTT Harmony | PAT uncorrected | PAT Harmony |
+|---|---|---|---|---|
+| Neighbours from the other run, run 1 cells (mean) | 0.007 | 0.024 | 0.004 | 0.011 |
+| Neighbours from the other run, run 2 cells (mean) | 0.004 | 0.011 | 0.002 | 0.006 |
+| Day-20 cells with pseudotime below the day-13 median | 7.8% | 86.3% | 26.1% | 5.4% |
+
+With two runs of about the same size, full mixing would give about 0.5 (0.50 in CTT, 0.49-0.51 in
+PAT). The last row is an ad hoc check of the order of the two late days on each monocle3 graph: low
+values mean that most day-20 cells come after day 13.
+
+## Reading the Harmony maps
+
+- The correction does not merge the two runs. The fraction of neighbours from the other run stays
+  below 0.03 in both genotypes, against about 0.5 for full mixing; the cells of the two runs move
+  closer but stay in separate regions of the map.
+- The run covariate is also the developmental split. No day was sequenced in both runs, so nothing
+  in the data tells Harmony which part of the difference between the runs is technical and which is
+  five days of development; whatever it removes, it removes both.
+- The effect on the pseudotime depends on the genotype. In CTT the corrected graph puts most day-20
+  cells before the day-13 median (86.3% against 7.8% without correction); in PAT it separates the two
+  days better (5.4% against 26.1%).
+- Pseudotime values are distances on one map. They are compared between days inside a map, never
+  between the corrected and the uncorrected map, which have different scales.
+
+**Decision.** The uncorrected maps stay the reference for trajectories and pseudotime. The
+corrected map is kept as a sensitivity analysis, and at most it is used to show where the identities
+sit.
+
+**CTT**
+
+<img src="figures/CTT_harmony_vs_uncorrected_day.png" width="800">
+
+<img src="figures/CTT_harmony_vs_uncorrected_type.png" width="800">
+
+| Pseudotime, uncorrected map | Pseudotime, Harmony map |
+|---|---|
+| <img src="figures/CTT_uncorrectedUMAP_monocle3_UMAP_pseudotime.png" width="400"> | <img src="figures/CTT_harmony_monocle3_UMAP_pseudotime.png" width="400"> |
+
+**PAT**
+
+<img src="figures/PAT_harmony_vs_uncorrected_day.png" width="800">
+
+<img src="figures/PAT_harmony_vs_uncorrected_type.png" width="800">
+
+| Pseudotime, uncorrected map | Pseudotime, Harmony map |
+|---|---|
+| <img src="figures/PAT_uncorrectedUMAP_monocle3_UMAP_pseudotime.png" width="400"> | <img src="figures/PAT_harmony_monocle3_UMAP_pseudotime.png" width="400"> |
+
+**Slingshot on the corrected map**: to be added (the first run kept the Unassigned cells in the fit and is being repeated).
+
 ## Run it
 
 From the project folder, after steps 1 and 2. The script loops over the two genotypes and the two
@@ -114,4 +200,22 @@ source("03_trajectory/scripts/slingshot_pseudotime.R")
 source("03_trajectory/scripts/slingshot_tSNE.R")
 ```
 
-R with monocle3, slingshot, Seurat, SingleCellExperiment, igraph, ggplot2, ggrepel, patchwork.
+Joint map of the five days, once per genotype (input of the Harmony scripts):
+
+```r
+Rscript 03_trajectory/scripts/monocle3_joint_map.R CTT
+Rscript 03_trajectory/scripts/monocle3_joint_map.R PAT
+```
+
+Harmony sensitivity analysis, after the joint map of the five days of each genotype
+(`results/monocle3/<geno>/<geno>_monocle3_cds.rds`) and the CellTypist labels of the two retrained
+models. Script 04 is run once per genotype, script 05 once per genotype and map
+(`emb <- "Harmony (run)"`, then `emb <- "uncorrected"`):
+
+```r
+source("03_trajectory/scripts/04_harmony_joint_map.R")
+source("03_trajectory/scripts/05_harmony_monocle3_pseudotime.R")
+```
+
+R with monocle3, slingshot, harmony (2.0.5), uwot, Seurat, SingleCellExperiment, igraph, ggplot2,
+ggrepel, patchwork.
