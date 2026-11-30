@@ -137,8 +137,12 @@ are not a test on one common trajectory.
 - T2: the main peak of PAT sits further along than that of CTT (medians 0.285 and 0.215), while a smaller
   group of CTT cells sits near 0.75. The direction of the difference therefore depends on the part of the
   curve one looks at; the KS statistic only says that the two distributions differ.
-- T4: on all four shared branches most PAT cells sit further along their own branch than the CTT cells,
-  and fewer of them have already chosen a single branch (11.1% against 29.7% of the CTT cells).
+- T4: the KS difference comes mostly from the NSC, 90% of the PAT cells kept and 66% of the CTT ones. On
+  each genotype's own 0-1 scale the PAT NSC sit further from the root than the CTT NSC (median 0.52-0.72
+  against 0.32-0.51 over the four branches), while the end identities sit at similar values where both
+  genotypes have them in numbers (midbrain/hindbrain 0.79 / 0.83, G2M/S NPCs 0.73 / 0.77). The KS
+  therefore does not say that PAT cells are more differentiated. How many cells reach a single branch is
+  in the fate selection: 11.1% of the PAT cells against 29.7% of the CTT cells.
 - The test unit is the cell. With about 8,000 cells per genotype a gap of 2.5 points between the
   cumulative curves is already significant, so the size of the statistic matters more than the p-value,
   and 2.2e-16 is the lowest value the function reports.
