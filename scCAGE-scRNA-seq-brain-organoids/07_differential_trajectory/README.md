@@ -23,7 +23,12 @@ T<t>_joint.rds (50 PCs, UMAP_A) + T<t>_CellTypist_labels_2models_stemthr0.1.csv
   │                                            T1-T2: fits of script 01 joined with merge_sds,
   │                                            pseudotime 0-1 within genotype, progressionTest
   ├─ scripts/05_fate_selection_T3.R            T3: fateSelectionTest on the common fit, cells per branch
-  └─ scripts/06_T3_pseudotime_by_group.R       T3: pseudotime of each branch group, one 0-1 scale
+  ├─ scripts/06_T3_pseudotime_by_group.R       T3: pseudotime of each branch group, one 0-1 scale
+  ├─ scripts/10_topologyTest_T4_shared_groups.R
+  │                                            T4: topologyTest without radial glia and ventral progenitors
+  ├─ scripts/08_progression_T4_mapped.R        T4: four shared branches paired by hand, pseudotime 0-1
+  │                                            within genotype, progressionTest and fateSelectionTest
+  └─ scripts/09_T4_mapped_figures.R            T4: cumulative curves, densities, weights, branch groups
 ```
 
 ## Choices
@@ -37,12 +42,14 @@ T<t>_joint.rds (50 PCs, UMAP_A) + T<t>_CellTypist_labels_2models_stemthr0.1.csv
 | Common or separate fit | `topologyTest` per timepoint, all arguments at their default (KS_mean, threshold 0.01, 100 permutations) | the condiments workflow; in the KRAS case study of the package, conditions are fitted separately when the test rejects and the fits are then joined with `merge_sds` |
 | Separate fits | fully independent: each genotype has its own identities (20-cell rule within the genotype) and its own branches | a shared skeleton would draw branches through groups where one genotype has no cells (T3: mesenchymal-like cells 1,585 in CTT, 0 in PAT) |
 | Joining T1-T2 | `merge_sds`, one-to-one mapping | at both days each genotype has one lineage through the same three groups; at T3 CTT has three branches and PAT one, so the fits cannot be mapped |
-| Pseudotime scale, T1-T2 | rescaled by hand to 0-1 within each genotype after merging | `merge_sds(scale = TRUE)` rescales the stored curves, not the per-cell pseudotime that `progressionTest` reads (same values with `TRUE` and `FALSE` on T1, condiments 1.20.0); the CTT curve is longer at both days, and both end in NSC, so 0 and 1 mean the same in the two genotypes |
+| Pseudotime scale, T1-T2 and T4 | rescaled by hand to 0-1 within each genotype (at T4 on each shared branch) after merging; never on a common fit | `merge_sds(scale = TRUE)` rescales the stored curves, not the per-cell pseudotime that `progressionTest` reads (same values with `TRUE` and `FALSE` on T1, condiments 1.20.0); the CTT curve is longer at both days, and both end in NSC, so 0 and 1 mean the same in the two genotypes |
 | Progression statistic | `progressionTest`, method KS: weighted Kolmogorov-Smirnov test of `Ecume::ks_test`, default threshold 0.01 | the statistic is the largest gap between the two cumulative curves minus 0.01 |
 | Significance | alpha = 0.01, chosen by us | critical value of the statistic 1.6276 / sqrt(n<sub>CTT</sub> n<sub>PAT</sub> / (n<sub>CTT</sub> + n<sub>PAT</sub>)), from the asymptotic Kolmogorov distribution that `Ecume::ks_test` uses for the p-value; about 0.025 with the cell numbers here |
 | Global row | the `All` row of `progressionTest` is a Stouffer z, weighted by the summed cell weights of each lineage | when every lineage p-value sits at the 2.2e-16 floor the z only reflects the weights (16.33 at T3), so it is not read on its own |
+| Partial mapping, T4 | the four branches present in both separate fits are paired by hand (CTT 1, 2, 4, 5 = PAT 1, 2, 4, 3); the CTT branch to radial glia and the CTT cells of ventral progenitors and neurons, beyond midbrain/hindbrain, are left out (840 + 243 cells); pseudotime and weights of the two fits joined cell by cell | the condiments Methods restrict the tests to the mappable part of the trajectories when the mapping is partial (Definition 2); `merge_sds` needs the same number of lineages in both fits (5 against 4), so its row binding is done by hand (checked on T1: identical to its output) |
+| Reading at T3 and T4 | progression at T3, progression and fate selection at T4 are a description, not a test of one common trajectory | at T3 the common fit is not validated by the topology test; at T4 the values come from two separate fits |
 | Fate selection, T3 | `fateSelectionTest` on the branch weights of the common fit: random-forest classifier, 70/30 split, accuracy minus 0.01 compared with the share of the larger genotype | package default; it asks whether the genotype of a cell can be predicted from which branches it sits on |
-| Branch groups, T3 | `slingBranchID`: a cell belongs to every lineage where its weight is at least 1/L (L = 4) | a slingshot function instead of an ad hoc margin, whose result depended on the margin chosen |
+| Branch groups, T3-T4 | `slingBranchID`: a cell belongs to every lineage where its weight is at least 1/L (L = 4) | a slingshot function instead of an ad hoc margin, whose result depended on the margin chosen |
 | T3 figure scale | one 0-1 scale shared by the four lineages, each cell counted once, y = number of cells | rescaling each lineage on its own range gave the same cell different values on different lineages |
 
 ## Results
@@ -55,7 +62,8 @@ T<t>_joint.rds (50 PCs, UMAP_A) + T<t>_CellTypist_labels_2models_stemthr0.1.csv
 | T1 | 16,725 | 1 | 0.028 | 3.0e-06 | rejected | separate fits, merged |
 | T2 | 16,125 | 1 | 0.132 | < 2.2e-16 | rejected | separate fits, merged |
 | T3 | 25,868 | 4 | not computable | | | see below |
-| T4 | 24,794 | 4 | 0.369 | < 2.2e-16 | rejected | separate fits, shared branches (in progress) |
+| T4 | 24,794 | 4 | 0.369 | < 2.2e-16 | rejected | separate fits, shared branches |
+| T4, shared groups only | 23,687 | 4 | 0.253 | < 2.2e-16 | rejected | separate fits, shared branches |
 
 At T3 the test stopped with an error while refitting the permuted trajectories. On the common fit PAT
 has 0 cells in mesenchymal-like cells, 15 in midbrain/hindbrain and 8 in radial glia, three of the four
@@ -86,10 +94,35 @@ p is reported as 0. Cells per branch group on the common fit:
 `progressionTest` on the same fit gives KS between 0.68 and 0.96 on the four lineages, all at the
 p-value floor. These values are descriptive only: the common fit is not validated at T3.
 
-**T4.** The topology test rejects a common trajectory. It also rejects it when the two groups found almost
-only in CTT (radial glia, ventral progenitors and neurons) are removed: 0.253, p < 2.2e-16, 23,687 cells.
-T4 is therefore compared on the four branches shared by the two separate fits; progression and fate
-selection at T4 will be added when that analysis is finished.
+**T4.** The topology test rejects a common trajectory (0.369). CTT has five branches and PAT four, and
+radial glia and ventral progenitors and neurons are found almost only in CTT. Removing these two groups,
+as condiments does in its fibrosis case study, lowers the statistic to 0.253, still far above the
+critical value (about 0.015; script 10): the CTT-only groups explain part of the difference, not all of it. T4 is
+therefore compared on the four branches shared by the two separate fits (partial mapping, scripts 08
+and 09). Cells kept: CTT 11,407 of 12,490, PAT 12,280.
+
+| Shared branch | CTT / PAT branch | Cells on it, CTT / PAT | KS, 0-1 within genotype |
+|---|---|---|---|
+| NSC > midbrain/hindbrain | 1 / 1 | 8,783 / 11,298 | 0.449 |
+| NSC > G2M/S NPCs | 2 / 2 | 9,858 / 11,283 | 0.326 |
+| NSC > mesenchymal-like cells | 4 / 4 | 8,348 / 11,231 | 0.687 |
+| NSC > neuroectodermal-like cells | 5 / 3 | 8,258 / 11,253 | 0.686 |
+
+All p-values are at the 2.2e-16 floor. Fate selection on the same branches: accuracy 0.713,
+p = 1.1e-280. Cells per branch group (`slingBranchID` rule, weight at least 1/4):
+
+| Group | CTT | PAT |
+|---|---|---|
+| before the split | 7,035 (61.7%) | 10,094 (82.2%) |
+| between branches | 960 (8.4%) | 814 (6.6%) |
+| only NSC > midbrain/hindbrain | 1,108 (9.7%) | 482 (3.9%) |
+| only NSC > G2M/S NPCs | 1,623 (14.2%) | 175 (1.4%) |
+| only NSC > mesenchymal-like cells | 163 (1.4%) | 344 (2.8%) |
+| only NSC > neuroectodermal-like cells | 503 (4.4%) | 371 (3.0%) |
+| no branch above 1/4 | 15 (0.1%) | 0 |
+
+Both tests compare cells of two separate fits, so these values describe the shared branches; they
+are not a test on one common trajectory.
 
 ## Reading the results
 
@@ -104,6 +137,8 @@ selection at T4 will be added when that analysis is finished.
 - T2: the main peak of PAT sits further along than that of CTT (medians 0.285 and 0.215), while a smaller
   group of CTT cells sits near 0.75. The direction of the difference therefore depends on the part of the
   curve one looks at; the KS statistic only says that the two distributions differ.
+- T4: on all four shared branches most PAT cells sit further along their own branch than the CTT cells,
+  and fewer of them have already chosen a single branch (11.1% against 29.7% of the CTT cells).
 - The test unit is the cell. With about 8,000 cells per genotype a gap of 2.5 points between the
   cumulative curves is already significant, so the size of the statistic matters more than the p-value,
   and 2.2e-16 is the lowest value the function reports.
@@ -152,6 +187,14 @@ T4, each lineage of the separate fits on its own: CTT has five lineages, PAT fou
 
 <img src="figures/progression_T1_T2_ecdf.png" width="800">
 
+**T4, shared branches (scripts 08 and 09)**
+
+<img src="figures/T4_mapped_ecdf.png" width="800">
+
+<img src="figures/T4_mapped_pseudotime.png" width="800">
+
+<img src="figures/T4_mapped_weights.png" width="800">
+
 **T3, branch weights and branch groups on the common fit (scripts 05 and 06)**
 
 <img src="figures/T3_common_fit_branch_weights.png" width="800">
@@ -171,6 +214,9 @@ Rscript 07_differential_trajectory/scripts/03_progression_T0_common_fit.R
 Rscript 07_differential_trajectory/scripts/04_progression_T1_T2_merged_fits.R
 Rscript 07_differential_trajectory/scripts/05_fate_selection_T3.R
 Rscript 07_differential_trajectory/scripts/06_T3_pseudotime_by_group.R
+Rscript 07_differential_trajectory/scripts/10_topologyTest_T4_shared_groups.R
+Rscript 07_differential_trajectory/scripts/08_progression_T4_mapped.R
+Rscript 07_differential_trajectory/scripts/09_T4_mapped_figures.R
 ```
 
 R with slingshot, condiments (1.20.0), SingleCellExperiment, ggplot2, patchwork; caret and
