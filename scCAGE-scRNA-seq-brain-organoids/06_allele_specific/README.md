@@ -60,7 +60,7 @@ give a functional protein (Mercurio et al. 2022).
 
 **Percentage of molecules carrying each allele, all ten libraries**
 
-<img src="{{artifact:art_61b766cb-24d7-418f-a7cf-9c6d9913e607}}" width="800">
+<img src="figures/allele_percentage_10samples.png" width="800">
 
 | Library | Genotype | Molecules | Wild-type (C) | Mutant (A) | Allele frequency | 95% CI |
 |---|---|---|---|---|---|---|

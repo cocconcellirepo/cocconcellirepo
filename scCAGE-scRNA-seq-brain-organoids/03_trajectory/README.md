@@ -142,7 +142,6 @@ joint map of one genotype (T0-T4, no integration, 30 PCs)
  └── Harmony (run) ───────┤
                           ├── UMAP, same function and seed ── run mixing of the neighbours
                           └── monocle3 graph + pseudotime, root = T0 stem cells
-corrected UMAP ── slingshot, all five days
 ```
 
 | Choice | What | Why |
@@ -154,7 +153,6 @@ corrected UMAP ── slingshot, all five days
 | Run mixing | for each cell, the fraction of its 29 nearest neighbours in PC space that come from the other run | an ad hoc summary; the standard alternatives are kBET (Büttner et al. 2019, *Nat Methods* 16:43-49) and the LISI score introduced in the Harmony paper |
 | Pseudotime | monocle3 `cluster_cells`, `learn_graph(use_partition = FALSE)`, root = the graph node closest to most of the day-0 stem cells, on each of the two UMAPs | the same settings on both maps, so a change in the order of the cells comes from the correction |
 | Identities | CellTypist `type` of the two retrained models | the labels used for the root and for the colours |
-| Slingshot | curves fitted on the two coordinates of the corrected UMAP; groups = CellTypist identity, split by run when it has at least 20 cells in both runs (e.g. NSC (T0-T2) and NSC (T3-T4)); root = stem cells; groups below 20 cells left out | the same input as monocle3, so the two methods are compared on one map. Unlike the slingshot of the early days above, these curves are fitted on a UMAP, not on PCs |
 
 **What the correction changes**
 
@@ -196,7 +194,9 @@ just before the change of run, and at T0 in PAT.
 - Pseudotime values are distances on one map. They are compared between days inside a map, never
   between the corrected and the uncorrected map, which have different scales.
 
-**Decision.** The uncorrected maps stay the reference for trajectories and pseudotime. The
+**Decision.** The uncorrected maps stay the reference for trajectories and pseudotime. Slingshot was also
+tried on the corrected map with all five days; the curves did not add anything readable to the monocle3
+graph, so they are not shown. The
 corrected map is kept as a sensitivity analysis, and at most it is used to show where the identities
 sit.
 
@@ -223,25 +223,6 @@ sit.
 | Pseudotime, uncorrected map | Pseudotime, Harmony map |
 |---|---|
 | <img src="figures/PAT_uncorrectedUMAP_monocle3_UMAP_pseudotime.png" width="400"> | <img src="figures/PAT_harmony_monocle3_UMAP_pseudotime.png" width="400"> |
-
-**Slingshot on the corrected map** (`scripts/06_slingshot_harmony.R`). Curves fitted on the two
-coordinates of the corrected UMAP, all five days, one fit per genotype; Unassigned left out, as in every
-slingshot fit. NSC and neuroectodermal-like cells are found in both runs and are split by run, so that
-their centre does not fall in the empty space between the two clouds. Root: stem cells.
-
-<img src="figures/harmony_slingshot_UMAP_day.png" width="800">
-
-<img src="figures/harmony_slingshot_UMAP_pseudotime.png" width="800">
-
-- In both genotypes day 0 sits after days 5 and 8: many day-0 cells are labelled neuroectodermal-like
-  (3,848 in CTT, 4,210 in PAT), a group the curves place after the stem cells, and there are more stem
-  cells at day 5 than at day 0 (4,386 against 3,536 in CTT, 5,976 against 3,268 in PAT).
-- In CTT day 20 sits before day 13, as on the corrected monocle3 graph; in PAT the late days are in
-  order.
-- The passage between the two runs goes through G2M/S NPCs in all three CTT lineages, and through
-  radial glia in three of the four PAT lineages: 21 PAT cells, a group almost absent in this genotype.
-
-As with monocle3, the corrected map is a sensitivity analysis; the uncorrected maps stay the reference.
 
 ## Run it
 
@@ -274,12 +255,6 @@ models. Script 04 is run once per genotype, script 05 once per genotype and map
 ```r
 source("03_trajectory/scripts/04_harmony_joint_map.R")
 source("03_trajectory/scripts/05_harmony_monocle3_pseudotime.R")
-```
-
-Slingshot on the corrected map, after script 04 for both genotypes:
-
-```r
-Rscript 03_trajectory/scripts/06_slingshot_harmony.R
 ```
 
 R with monocle3, slingshot, harmony (2.0.5), uwot, Seurat, SingleCellExperiment, igraph, ggplot2,
