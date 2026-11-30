@@ -224,7 +224,31 @@ sit.
 |---|---|
 | <img src="figures/PAT_uncorrectedUMAP_monocle3_UMAP_pseudotime.png" width="400"> | <img src="figures/PAT_harmony_monocle3_UMAP_pseudotime.png" width="400"> |
 
-**Slingshot on the corrected map**: to be added (the first run kept the Unassigned cells in the fit and is being repeated).
+**Slingshot on the corrected map** (`scripts/06_slingshot_harmony.R`). Curves fitted on the two
+coordinates of the corrected UMAP, all five days, one fit per genotype; Unassigned left out, as in every
+slingshot fit. NSC and neuroectodermal-like cells are found in both runs and are split by run, so that
+their centre does not fall in the empty space between the two clouds. Root: stem cells.
+
+<img src="figures/harmony_slingshot_UMAP_day.png" width="800">
+
+<img src="figures/harmony_slingshot_UMAP_pseudotime.png" width="800">
+
+Median pseudotime per day, cells in the fit:
+
+| | T0 | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|---|
+| CTT | 18.9 | 5.4 | 9.0 | 28.7 | 21.6 |
+| PAT | 12.5 | 2.6 | 10.1 | 24.4 | 30.9 |
+
+- In both genotypes day 0 sits after days 5 and 8: many day-0 cells are labelled neuroectodermal-like
+  (3,848 in CTT, 4,210 in PAT), a group the curves place after the stem cells, and there are more stem
+  cells at day 5 than at day 0 (4,386 against 3,536 in CTT, 5,976 against 3,268 in PAT).
+- In CTT day 20 sits before day 13, as on the corrected monocle3 graph; in PAT the late days are in
+  order.
+- The passage between the two runs goes through G2M/S NPCs in all three CTT lineages, and through
+  radial glia in three of the four PAT lineages: 21 PAT cells, a group almost absent in this genotype.
+
+As with monocle3, the corrected map is a sensitivity analysis; the uncorrected maps stay the reference.
 
 ## Run it
 
@@ -257,6 +281,12 @@ models. Script 04 is run once per genotype, script 05 once per genotype and map
 ```r
 source("03_trajectory/scripts/04_harmony_joint_map.R")
 source("03_trajectory/scripts/05_harmony_monocle3_pseudotime.R")
+```
+
+Slingshot on the corrected map, after script 04 for both genotypes:
+
+```r
+Rscript 03_trajectory/scripts/06_slingshot_harmony.R
 ```
 
 R with monocle3, slingshot, harmony (2.0.5), uwot, Seurat, SingleCellExperiment, igraph, ggplot2,
