@@ -43,6 +43,10 @@ A correction of the run with Harmony does not bridge the gap either: see
 
 ## Output
 
+The cells are coloured by the CellTypist labels of the two retrained models (step 2). The labels only
+set the colours and the root cells: rerun with them, every map, graph and pseudotime value is identical
+to the first run with the first labelling, because the root falls on the same node of the graph.
+
 **CTT, run 1 (days 0, 5, 8)**
 
 | Timepoint | CellTypist | Pseudotime |
@@ -76,29 +80,49 @@ A correction of the run with Harmony does not bridge the gap either: see
 | PAT run 1 | 24,640 | 37.1 | 7.9 (0.0-12.9) | 17.7 (12.2-21.2) | 30.8 (24.8-36.7) | | |
 | PAT run 2 | 26,055 | 39.1 | | | | 10.1 (0.2-17.9) | 31.3 (21.3-37.2) |
 
-## Slingshot inside each early timepoint
+## Slingshot inside each timepoint
 
-A second, simpler view: one principal curve per timepoint, CTT and PAT together, through the early
-cell types only (stem cells to neuroectodermal-like cells to NSC). Code as in OSCA.advanced, chapter
-"Trajectory Analysis" (slingshot). Each timepoint is a pair of libraries from the same run, so this
-view is not affected by the split above.
+A second, simpler view: one slingshot fit per genotype inside each timepoint, T0-T4, on the CellTypist
+labels of the two retrained models (see [step 2](../02_celltypist)). Each timepoint is a pair of
+libraries from the same run, so this view is not affected by the split above. These are the fits
+compared between the genotypes in [step 7](../07_differential_trajectory), where the topology test
+decides at which timepoints CTT and PAT can share one fit; the code is
+`07_differential_trajectory/scripts/01_slingshot_per_genotype.R`.
 
 | Choice | What | Why |
 |---|---|---|
-| Space | the curve is fitted on the 50 PCs of the joint object (the same PCA as UMAP_A) and only drawn on UMAP_A and on the t-SNE with `embedCurves` | UMAP and t-SNE distort the distances between groups of cells |
-| Cells | stem cells 1 + 2 merged as the root (`start.clus`), neuroectodermal-like cells, NSC; Unassigned, organoid-only types and stem cells 3 (3-6 cells) in grey | the trajectory is drawn only through the types expected at these stages |
-| Several lineages | pseudotime = mean over the lineages of a cell | as in OSCA |
-| Timepoints | days 0, 5 and 8 | at days 13 and 20 the early types are almost gone; the monocle3 maps above cover all five days |
+| Space | the curves are fitted on the 50 PCs of the joint object (the same PCA as UMAP_A) and only drawn on UMAP_A with `embedCurves` | UMAP distorts the distances between groups of cells |
+| Groups | every CellTypist identity with at least 20 cells in the genotype; Unassigned always left out | the fits of the two genotypes are independent, so they can end up with different groups and a different number of branches |
+| Root | stem cells at T0-T2, NSC at T3-T4 | at T3 there are fewer than 20 stem cells and at T4 none; NSC is the most represented identity at both days and in both genotypes |
+| Several lineages | colour = mean pseudotime over the lineages of a cell, only for the maps | as in OSCA; each lineage on its own is shown in step 7 for T3-T4 |
 
-CTT and PAT share the curve of their timepoint, so their pseudotime values are on the same scale
-inside a timepoint, not across timepoints. This is the view to use when comparing the two genotypes:
-the monocle3 maps put them in separate spaces.
+Each curve has its own length, so pseudotime values from two separate fits are not compared directly
+between genotypes; how that comparison is done is described in step 7.
+
+<img src="figures/T0_slingshot_per_genotype_UMAP_A.png" width="800">
+
+<img src="figures/T1_slingshot_per_genotype_UMAP_A.png" width="800">
+
+<img src="figures/T2_slingshot_per_genotype_UMAP_A.png" width="800">
+
+<img src="figures/T3_slingshot_per_genotype_UMAP_A.png" width="800">
+
+<img src="figures/T4_slingshot_per_genotype_UMAP_A.png" width="800">
+
+<details>
+<summary>Previous version: one curve for CTT and PAT together, first labelling, days 0-8</summary>
+
+Fitted with `scripts/slingshot_pseudotime.R` and `scripts/slingshot_tSNE.R` on the first CellTypist
+labels (stem cells 1 + 2 merged as the root, neuroectodermal-like cells, NSC). Kept for reference;
+it is replaced by the per-genotype fits above.
 
 | | UMAP_A | t-SNE |
 |---|---|---|
 | Day 0 | <img src="figures/T0_pseudotime_UMAP_A.png" width="400"> | <img src="figures/T0_pseudotime_tSNE.png" width="400"> |
 | Day 5 | <img src="figures/T1_pseudotime_UMAP_A.png" width="400"> | <img src="figures/T1_pseudotime_tSNE.png" width="400"> |
 | Day 8 | <img src="figures/T2_pseudotime_UMAP_A.png" width="400"> | <img src="figures/T2_pseudotime_tSNE.png" width="400"> |
+
+</details>
 
 ## Sensitivity analysis: Harmony on the sequencing run
 
@@ -139,10 +163,24 @@ corrected UMAP ── slingshot, all five days
 | Neighbours from the other run, run 1 cells (mean) | 0.007 | 0.024 | 0.004 | 0.011 |
 | Neighbours from the other run, run 2 cells (mean) | 0.004 | 0.011 | 0.002 | 0.006 |
 | Day-20 cells with pseudotime below the day-13 median | 7.8% | 86.3% | 26.1% | 5.4% |
+| Spearman correlation with the pseudotime of `monocle3_joint_map.R` | 0.972 | 0.754 | | 0.971 |
 
 With two runs of about the same size, full mixing would give about 0.5 (0.50 in CTT, 0.49-0.51 in
-PAT). The last row is an ad hoc check of the order of the two late days on each monocle3 graph: low
-values mean that most day-20 cells come after day 13.
+PAT). The third row is an ad hoc check of the order of the two late days on each monocle3 graph: low
+values mean that most day-20 cells come after day 13. The last row compares the order of the cells by
+rank, since the two maps have different scales; the CTT uncorrected value is a control of the pipeline
+(the same cells, no correction, UMAP and graph recomputed by script 05), so the drop to 0.754 comes from
+the correction.
+
+Neighbours from the other run, mean per timepoint, uncorrected → Harmony:
+
+| | T0 | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|---|
+| CTT | 0.001 → 0.003 | 0.005 → 0.016 | 0.016 → 0.053 | 0.004 → 0.009 | 0.004 → 0.013 |
+| PAT | 0.004 → 0.016 | 0.002 → 0.005 | 0.005 → 0.012 | 0.001 → 0.004 | 0.002 → 0.008 |
+
+The values rise about threefold but stay near zero. The cells that move most are at T2 in CTT, the day
+just before the change of run, and at T0 in PAT.
 
 ## Reading the Harmony maps
 
@@ -164,6 +202,8 @@ sit.
 
 **CTT**
 
+<img src="figures/CTT_uncorrectedUMAP_monocle3_UMAP_day.png" width="600">
+
 <img src="figures/CTT_harmony_vs_uncorrected_day.png" width="800">
 
 <img src="figures/CTT_harmony_vs_uncorrected_type.png" width="800">
@@ -173,6 +213,8 @@ sit.
 | <img src="figures/CTT_uncorrectedUMAP_monocle3_UMAP_pseudotime.png" width="400"> | <img src="figures/CTT_harmony_monocle3_UMAP_pseudotime.png" width="400"> |
 
 **PAT**
+
+<img src="figures/PAT_uncorrectedUMAP_monocle3_UMAP_day.png" width="600">
 
 <img src="figures/PAT_harmony_vs_uncorrected_day.png" width="800">
 

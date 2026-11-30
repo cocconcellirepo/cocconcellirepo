@@ -15,6 +15,7 @@ it starts from are being updated (see [step 2](../02_celltypist)).*
 ```
 T<t>_joint.rds (50 PCs, UMAP_A) + T<t>_CellTypist_labels_2models_stemthr0.1.csv
   ├─ scripts/01_slingshot_per_genotype.R       one slingshot fit per genotype, T0-T4
+  │     └─ scripts/07_pseudotime_by_lineage.R  T3-T4: one panel per lineage of these fits
   ├─ scripts/02_common_fit_topologyTest.R      one fit for both genotypes + topologyTest, T0-T4
   │     H0 not rejected -> common fit;  rejected -> fits of script 01
   ├─ scripts/03_progression_T0_common_fit.R    T0: progressionTest on the common fit
@@ -126,7 +127,20 @@ selection at T4 will be added when that analysis is finished.
 
 <img src="figures/T3_slingshot_per_genotype_UMAP_A.png" width="800">
 
+T3, each lineage of the separate fits on its own: CTT has three lineages, PAT one. Grey cells are the
+ones the lineage does not reach.
+
+| CTT | PAT |
+|---|---|
+| <img src="figures/T3_pseudotime_by_lineage_CTT.png" width="400"> | <img src="figures/T3_pseudotime_by_lineage_PAT.png" width="400"> |
+
 <img src="figures/T4_slingshot_per_genotype_UMAP_A.png" width="800">
+
+T4, each lineage of the separate fits on its own: CTT has five lineages, PAT four.
+
+| CTT | PAT |
+|---|---|
+| <img src="figures/T4_pseudotime_by_lineage_CTT.png" width="400"> | <img src="figures/T4_pseudotime_by_lineage_PAT.png" width="400"> |
 
 **T0, progression on the common fit (script 03)**
 
@@ -151,6 +165,7 @@ takes hours on T3-T4.
 
 ```r
 Rscript 07_differential_trajectory/scripts/01_slingshot_per_genotype.R 0 1 2 3 4
+Rscript 07_differential_trajectory/scripts/07_pseudotime_by_lineage.R 3 4
 Rscript 07_differential_trajectory/scripts/02_common_fit_topologyTest.R 0 1 2 3 4
 Rscript 07_differential_trajectory/scripts/03_progression_T0_common_fit.R
 Rscript 07_differential_trajectory/scripts/04_progression_T1_T2_merged_fits.R

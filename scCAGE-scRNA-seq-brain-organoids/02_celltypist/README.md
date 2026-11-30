@@ -7,13 +7,13 @@ h409B2 and H9). Our samples stop at day 20, so the reference is cut to the stage
 window can match, and two models are trained: one for T0-T2, one for T3-T4.
 
 Two genotypes, a patient-derived line (PAT) and its isogenic corrected control (CTT), at five
-timepoints (T0 = iPSCs, T3 = day 13, T4 = day 20). The input cells and maps come from
+timepoints (T0 = day 0, iPSCs; T1 = day 5; T2 = day 8; T3 = day 13; T4 = day 20). The input cells and maps come from
 [step 1](../01_preprocessing).
 
 *The labelling is being updated. Several tests are still to be done, and the labels are checked against my own
-study of the markers, which constrains the final choice. The t-SNE maps and the marker dot plots in `figures/`
-(and `06_marker_dotplot.R`) still show the first labelling (stem cells 1/2/3, T3-T4 best match) and will be redone
-with the labels below.*
+study of the markers, which constrains the final choice. All the figures below use the labels of the two
+retrained models; the figures of the first labelling (stem cells 1/2/3, T3-T4 best match) are kept at the end,
+under "Previous version".*
 
 ## Pipeline
 
@@ -23,8 +23,10 @@ T<t>_joint.rds + Kanton timecourse
   │    └─ 02_celltypist_annotation.py   two models: stages before 1 month (T0-T2), up to 1 month (T3-T4)
   │         └─ 03_celltypist_plots.R    final labels per timepoint, maps, composition
   │              ├─ 04_marker_check.R        are the labels supported by markers and probabilities?
-  │              └─ 07_marker_background.R   T0-T2: NE-like cells against stem cells and NSC, all genes
-  └─ 05_tsne.R                     t-SNE coordinates on the same PCA as the UMAP (used in steps 3 and 5)
+  │              ├─ 06_marker_dotplot.R      top 5 marker genes of each identity, CTT and PAT side by side
+  │              ├─ 07_marker_background.R   T0-T2: NE-like cells against stem cells and NSC, all genes
+  │              └─ 08_densSNE.R             dens-SNE of the joint PCA, coloured by the labels
+  └─ 05_tsne.R                     t-SNE coordinates on the same PCA as the UMAP (used in steps 3, 5 and 7)
 ```
 
 ## Choices
@@ -103,7 +105,12 @@ by lower POU5F1 and, in the marker check, by fewer cells with TDGF1 counts.
 ## Output
 
 **Composition of the 10 samples.** Every cell counts once, whatever its number of UMIs. With one
-library per condition, differences are descriptive.
+library per condition, differences are descriptive. Each colour is one class of the retrained models,
+so the Kanton subclusters that differ only by a trailing number are already one class here (stem cells
+1-3 are "stem cells", radial glia 1-2 are "radial glia", ventral progenitors and neurons 1-4 are
+"ventral progenitors and neurons"): the merge is made on the reference before training, not on the
+bars. T0-T2 and T3-T4 come from two models with different classes, so the bars are compared within a
+sampling window.
 
 <img src="figures/Composition_10samples_CellTypist_2models_stemthr0.1.png" width="800">
 
@@ -116,6 +123,49 @@ library per condition, differences are descriptive.
 | T3 | T4 |
 |---|---|
 | <img src="figures/T3_shared_UMAP_A_CellTypist_2models_stemthr0.1_overlay.png" width="420"> | <img src="figures/T4_shared_UMAP_A_CellTypist_2models_stemthr0.1_overlay.png" width="420"> |
+
+**Marker genes of each identity** (`06_marker_dotplot.R`). Top 5 genes per identity by mean AUC
+(`scran::scoreMarkers`, blocking on the sample), each gene shown once; dot size = % of cells where the
+gene is detected, colour = mean logcounts; one column per identity and genotype with at least 20 cells.
+Detection depends on the depth of each library, so columns are compared within a timepoint.
+
+| T0 | T1 | T2 |
+|---|---|---|
+| <img src="figures/T0_marker_dotplot_2models.png" width="280"> | <img src="figures/T1_marker_dotplot_2models.png" width="280"> | <img src="figures/T2_marker_dotplot_2models.png" width="280"> |
+
+| T3 | T4 |
+|---|---|
+| <img src="figures/T3_marker_dotplot_2models.png" width="420"> | <img src="figures/T4_marker_dotplot_2models.png" width="420"> |
+
+**dens-SNE of the shared embedding** (`08_densSNE.R`). The same 50 PCs as UMAP_A, drawn with
+dens-SNE (Narayan et al. 2021), which keeps the local density of the cells: an island that looks
+larger holds more heterogeneous cells. Distances between far islands are not meaningful.
+
+| T0 | T1 | T2 |
+|---|---|---|
+| <img src="figures/T0_shared_densSNE_CellTypist_2models_stemthr0.1.png" width="280"> | <img src="figures/T1_shared_densSNE_CellTypist_2models_stemthr0.1.png" width="280"> | <img src="figures/T2_shared_densSNE_CellTypist_2models_stemthr0.1.png" width="280"> |
+
+| T3 | T4 |
+|---|---|
+| <img src="figures/T3_shared_densSNE_CellTypist_2models_stemthr0.1.png" width="420"> | <img src="figures/T4_shared_densSNE_CellTypist_2models_stemthr0.1.png" width="420"> |
+
+<details>
+<summary>Previous version: first labelling (one model on the whole Kanton timecourse)</summary>
+
+T0-T2 with stem cells 1/2/3 and the organoid-only types grouped, T3-T4 best match with every Kanton type
+coloured on its own and Unassigned below 0.4. Plain t-SNE of `05_tsne.R`. Kept for reference.
+
+<img src="figures/Composition_10samples_CellTypist_nothr_p0.4.png" width="800">
+
+| | Shared UMAP_A | t-SNE | Marker genes |
+|---|---|---|---|
+| T0 | <img src="figures/T0_shared_UMAP_A_CellTypist_stemthr0.1_overlay.png" width="260"> | <img src="figures/T0_shared_tSNE_CellTypist_stemthr0.1.png" width="260"> | <img src="figures/T0_marker_dotplot.png" width="260"> |
+| T1 | <img src="figures/T1_shared_UMAP_A_CellTypist_stemthr0.1_overlay.png" width="260"> | <img src="figures/T1_shared_tSNE_CellTypist_stemthr0.1.png" width="260"> | <img src="figures/T1_marker_dotplot.png" width="260"> |
+| T2 | <img src="figures/T2_shared_UMAP_A_CellTypist_stemthr0.1_overlay.png" width="260"> | <img src="figures/T2_shared_tSNE_CellTypist_stemthr0.1.png" width="260"> | <img src="figures/T2_marker_dotplot.png" width="260"> |
+| T3 | <img src="figures/T3_shared_UMAP_A_CellTypist_nothr_p0.4_overlay.png" width="260"> | <img src="figures/T3_shared_tSNE_CellTypist_nothr_p0.4.png" width="260"> | <img src="figures/T3_marker_dotplot.png" width="260"> |
+| T4 | <img src="figures/T4_shared_UMAP_A_CellTypist_nothr_p0.4_overlay.png" width="260"> | <img src="figures/T4_shared_tSNE_CellTypist_nothr_p0.4.png" width="260"> | <img src="figures/T4_marker_dotplot.png" width="260"> |
+
+</details>
 
 ## Run it
 
@@ -135,13 +185,19 @@ source("02_celltypist/scripts/04_marker_check.R")
 source("02_celltypist/scripts/05_tsne.R")
 source("02_celltypist/scripts/07_marker_background.R")
 ```
+```bash
+Rscript 02_celltypist/scripts/06_marker_dotplot.R 0 1 2 3 4
+Rscript 02_celltypist/scripts/08_densSNE.R
+```
 
-R with SingleCellExperiment, Seurat, Matrix, scater, scran, ggplot2.
+R with SingleCellExperiment, Seurat, Matrix, scater, scran, densvis, ggplot2.
 
 ## References
 
 - Kanton S, et al. Organoid single-cell genomic atlas uncovers human-specific features of brain
   development. Nature 574, 418-422 (2019). https://doi.org/10.1038/s41586-019-1654-9
+- Narayan A, Berger B, Cho H. Assessing single-cell transcriptomic variability through
+  density-preserving data visualization. Nat Biotechnol (2021).
 - Domínguez Conde C, et al. Cross-tissue immune cell analysis reveals tissue-specific features in
   humans. Science 376, eabl5197 (2022). https://doi.org/10.1126/science.abl5197
 

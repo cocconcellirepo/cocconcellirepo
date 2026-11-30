@@ -16,36 +16,33 @@
 # Identities with at least 20 cells in the timepoint; Unassigned is not an identity
 # and is left out. In the plot an identity x genotype column is shown only if it has at
 # least 20 cells, and the genes of an identity without any column are not shown.
-# Labels: T0-T2 stem threshold 0.1, T3-T4 best match (03_celltypist_plots.R).
+# Labels: the two retrained models (03_celltypist_plots.R, column type): T0-T2 with
+# the stem threshold 0.1, T3-T4 best match; Unassigned below probability 0.5.
+# The first version of this plot used the first labelling (stem cells 1/2/3).
 # The joint .rds files are only read.
 # Run from the project folder, with the timepoints as arguments:
 #   Rscript 02_celltypist/scripts/06_marker_dotplot.R 0 1 2 3 4
-# Output (results/marker_dotplot/): T<t>_marker_dotplot.png, T<t>_markers_top50.csv (top 50 per identity)
+# Output (results/marker_dotplot/labels_2models/): T<t>_marker_dotplot.png, T<t>_markers_top50.csv (top 50 per identity)
 # =============================================================================
 
 suppressMessages({library(SingleCellExperiment); library(scran); library(scuttle); library(ggplot2)})
 
 source("config.R")
+marker_path <- file.path(marker_path, "labels_2models")
 dir.create(marker_path, showWarnings = FALSE, recursive = TRUE)
 min_cells <- 20
 n_top <- 5
 
 # colours and order of the identities as in 03_celltypist_plots.R
-pal <- c("stem cells 1" = "#1f77b4", "stem cells 2" = "#17becf", "stem cells 3" = "#9467bd",
-         "neuroectodermal-like cells" = "#2ca02c", "NSC" = "#d62728", "organoid-only types" = "#ff7f0e",
-         "NSC/radial glia" = "#F3C300", "G2M/S NPCs" = "#654522", "G2M/S dorsal progenitors 1" = "#C51B7D",
-         "mesenchymal-like cells" = "#8DB600", "midbrain/hindbrain" = "#E68FAC", "radial glia 2" = "#0000CD",
-         "ventral progenitors and neurons 1" = "#4B0082", "ventral progenitors and neurons 4" = "#C2B280",
-         "G2M/S ventral progenitors and IPs" = "#F99379", "choroid plexus" = "#FF00FF",
-         "cortical neurons 1" = "#00FF00", "cortical neurons 2" = "#00FFCC", "G2M/S dorsal progenitors 2" = "#0066FF",
-         "gliogenic/outer radial glia" = "#336633", "IPs and early cortical neurons" = "#CC66FF",
-         "radial glia 1" = "#110022", "ventral progenitors and neurons 2" = "#993333",
-         "ventral progenitors and neurons 3" = "#FF0066")
+pal <- c("stem cells" = "#1f77b4", "neuroectodermal-like cells" = "#2ca02c",
+         "NSC" = "#d62728", "radial glia" = "#0000CD",
+         "midbrain/hindbrain" = "#E68FAC", "G2M/S NPCs" = "#654522",
+         "mesenchymal-like cells" = "#8DB600",
+         "ventral progenitors and neurons" = "#4B0082")
 
 for (tp in as.integer(commandArgs(trailingOnly = TRUE))) {
-  tag <- if (tp <= 2) "stemthr0.1" else "nothr_p0.4"
   sce <- readRDS(file.path(joint_path, paste0("joint_T", tp), paste0("T", tp, "_joint.rds")))
-  ct <- read.csv(file.path(ct_path, paste0("T", tp, "_CellTypist_Cluster_labels_", tag, ".csv")))
+  ct <- read.csv(file.path(ct2_path, paste0("T", tp, "_CellTypist_labels_2models_stemthr0.1.csv")))
   stopifnot(nrow(ct) == ncol(sce), all(ct$barcode == colnames(sce)), all(ct$type %in% c(names(pal), "Unassigned")))
   sce$celltype <- ct$type
   sce$geno <- substr(as.character(sce$sample), 1, 3)
@@ -97,7 +94,7 @@ for (tp in as.integer(commandArgs(trailingOnly = TRUE))) {
     scale_size(range = c(0, 4), limits = c(0, 100), name = "% detected") +
     scale_colour_viridis_c(option = "magma", begin = 0.1, end = 0.9, name = "Mean logcounts") +
     labs(x = NULL, y = NULL, title = paste0("T", tp, " markers per identity")) +
-    theme_classic(base_size = 9) +
+    theme_classic(base_size = 10) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1),
           axis.text.y = suppressWarnings(element_text(colour = gene_cols)),
           plot.margin = margin(5.5, 5.5, 5.5, 60))  # room for the first rotated column label

@@ -12,13 +12,18 @@
 # Steps of the Sanbomics monocle3 tutorial: merge with
 # no integration -> NormalizeData -> 2,000 variable genes (vst) -> ScaleData ->
 # PCA (30 PCs) -> UMAP (dims 1:30) -> cluster_cells -> learn_graph -> order_cells.
+# Labels: CellTypist, the two retrained models (column type of
+# 02_celltypist/scripts/03_celltypist_plots.R). They only set the colours and the
+# root cells: the maps and the graph do not depend on them. Rerun with these
+# labels, the pseudotime is the same as with the first labelling, because the
+# root falls on the same node of the graph.
 # Root: run 1 = the T0 stem cells; run 2 = the T3 NSC, the
 # same starting identity chosen for slingshot at T3-T4 (there are almost no stem
 # cells left after day 8).
 # Pseudotime values are distances on each map: they are not comparable between
 # the two runs, and not between genotypes.
 # Input : results/preprocessing/<LAB>_filtered.rds
-#         results/celltypist/T<t>_CellTypist_Cluster_labels_<tag>.csv
+#         results/celltypist/labels_2models/T<t>_CellTypist_labels_2models_stemthr0.1.csv
 # Output: results/monocle3/<geno>_run<run>/
 #         <geno>_run<run>_monocle3_UMAP_day.png, _CellTypist.png, _pseudotime.png
 #         <geno>_run<run>_monocle3_pseudotime.csv, _monocle3_cds.rds
@@ -30,35 +35,23 @@ suppressMessages({library(SingleCellExperiment); library(Seurat); library(monocl
   library(ggplot2)})
 
 source("config.R")
-ct_tag  <- c("stemthr0.1", "stemthr0.1", "stemthr0.1", "nothr_p0.4", "nothr_p0.4") # T0 ... T4
 
 # the two sequencing runs, with the day and the identity used as the root
 runs <- list(
-  list(run = 1, days = 0:2, root_day = "T0", root_types = c("stem cells 1", "stem cells 2")),
+  list(run = 1, days = 0:2, root_day = "T0", root_types = "stem cells"),
   list(run = 2, days = 3:4, root_day = "T3", root_types = "NSC"))
 
 ## ---- palette: the same as 02_celltypist/scripts/03_celltypist_plots.R ----
-early_types <- c("stem cells 1", "stem cells 2", "stem cells 3", "neuroectodermal-like cells", "NSC")
-pal_early <- c("stem cells 1" = "#1f77b4", "stem cells 2" = "#17becf", "stem cells 3" = "#9467bd",
-               "neuroectodermal-like cells" = "#2ca02c", "NSC" = "#d62728")
-kanton_stage <- read.csv(file.path(ct_path, "Kanton_Cluster_by_stage.csv"), row.names = 1, check.names = FALSE)
-org_types <- setdiff(rownames(kanton_stage), early_types)
-org_cols <- c("NSC/radial glia" = "#F3C300", "G2M/S NPCs" = "#654522",
-              "G2M/S dorsal progenitors 1" = "#C51B7D", "mesenchymal-like cells" = "#8DB600",
-              "midbrain/hindbrain" = "#E68FAC", "radial glia 2" = "#0000CD",
-              "ventral progenitors and neurons 1" = "#4B0082", "ventral progenitors and neurons 4" = "#C2B280",
-              "G2M/S ventral progenitors and IPs" = "#F99379", "choroid plexus" = "#FF00FF",
-              "cortical neurons 1" = "#00FF00", "cortical neurons 2" = "#00FFCC",
-              "G2M/S dorsal progenitors 2" = "#0066FF", "gliogenic/outer radial glia" = "#336633",
-              "IPs and early cortical neurons" = "#CC66FF", "radial glia 1" = "#110022",
-              "ventral progenitors and neurons 2" = "#993333", "ventral progenitors and neurons 3" = "#FF0066")
-stopifnot(all(org_types %in% names(org_cols)))
-pal <- c(pal_early, "organoid-only types" = "#ff7f0e", org_cols[org_types], "Unassigned" = "grey80")
+pal <- c("stem cells" = "#1f77b4", "neuroectodermal-like cells" = "#2ca02c",
+         "NSC" = "#d62728", "radial glia" = "#0000CD",
+         "midbrain/hindbrain" = "#E68FAC", "G2M/S NPCs" = "#654522",
+         "mesenchymal-like cells" = "#8DB600",
+         "ventral progenitors and neurons" = "#4B0082", "Unassigned" = "grey80")
 day_pal <- c(T0 = "#c7e9b4", T1 = "#7fcdbb", T2 = "#41b6c4", T3 = "#225ea8", T4 = "#0c2c84")
 
 ## ---- CellTypist labels of the five timepoints, by cell name (<LAB>_<barcode>) ----
 ct <- do.call(rbind, lapply(0:4, function(tp)
-  read.csv(file.path(ct_path, paste0("T", tp, "_CellTypist_Cluster_labels_", ct_tag[tp + 1], ".csv")))[, c("barcode", "type")]))
+  read.csv(file.path(ct2_path, paste0("T", tp, "_CellTypist_labels_2models_stemthr0.1.csv")))[, c("barcode", "type")]))
 ct_type <- setNames(ct$type, ct$barcode)
 
 ## ---- the root helper of the monocle3 documentation ----
@@ -137,9 +130,9 @@ trajectory_one_run <- function(geno, cfg) {
   df$celltypist <- factor(df$celltypist, levels = names(pal)[names(pal) %in% df$celltypist])
   map <- function(colour_by) {
     ggplot(df, aes(umap1, umap2, colour = .data[[colour_by]])) +
-      geom_point(size = 0.3) +
+      geom_point(size = 0.2) +
       labs(x = "UMAP 1", y = "UMAP 2") +
-      theme_classic() +
+      theme_classic(base_size = 10) +
       theme(legend.text = element_text(size = 7), legend.key.size = unit(0.35, "cm"))
   }
   ttl <- paste0(geno, " - run ", cfg$run, " (days ", paste(c("0","5","8","13","20")[cfg$days + 1], collapse = ", "), ")")
@@ -155,7 +148,7 @@ trajectory_one_run <- function(geno, cfg) {
     ggtitle(paste(ttl, "- pseudotime"))
   for (x in list(list("day", p_day), list("CellTypist", p_ct), list("pseudotime", p_pt))) {
     ggsave(file.path(out_path, paste0(tag, "_monocle3_UMAP_", x[[1]], ".png")), x[[2]],
-           width = 9, height = 7, dpi = 300, bg = "white")
+           width = 9, height = 6, dpi = 200, bg = "white")
   }
 
   saveRDS(cds, file.path(out_path, paste0(tag, "_monocle3_cds.rds")))
