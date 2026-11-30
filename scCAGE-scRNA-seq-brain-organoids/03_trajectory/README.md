@@ -233,13 +233,6 @@ their centre does not fall in the empty space between the two clouds. Root: stem
 
 <img src="figures/harmony_slingshot_UMAP_pseudotime.png" width="800">
 
-Median pseudotime per day, cells in the fit:
-
-| | T0 | T1 | T2 | T3 | T4 |
-|---|---|---|---|---|---|
-| CTT | 18.9 | 5.4 | 9.0 | 28.7 | 21.6 |
-| PAT | 12.5 | 2.6 | 10.1 | 24.4 | 30.9 |
-
 - In both genotypes day 0 sits after days 5 and 8: many day-0 cells are labelled neuroectodermal-like
   (3,848 in CTT, 4,210 in PAT), a group the curves place after the stem cells, and there are more stem
   cells at day 5 than at day 0 (4,386 against 3,536 in CTT, 5,976 against 3,268 in PAT).
