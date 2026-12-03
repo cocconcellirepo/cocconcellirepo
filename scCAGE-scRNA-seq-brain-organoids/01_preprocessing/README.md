@@ -79,4 +79,4 @@ source("01_preprocessing/scripts/02_shared_embedding.R")
 
 R 4.x with Seurat, scater, scuttle, scran, scDblFinder, batchelor, ggplot2, gridExtra.
 
-Next: [2. Cell type annotation](../02_celltypist)
+Next: [2. Cell type annotation](../02_celltypeannotation)

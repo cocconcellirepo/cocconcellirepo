@@ -1,0 +1,18 @@
+# 2. Cell type annotation
+
+The cells of the ten libraries are given an identity twice, with two different methods and the same
+public reference, the Kanton et al. 2019 organoid timecourse cut to the stages our samples can match.
+Both methods are kept: they were two steps of the work, and their results are compared.
+
+| | Method | What it gives |
+|---|---|---|
+| [2a](celltypist) | CellTypist, two models trained on the reference | one label per cell, or Unassigned below the probability threshold |
+| [2b](scarlet) | SCARLET, label transfer on the same references | one label per cell, with the cells the background explains as well given their most likely identity |
+
+```
+02_celltypeannotation/
+  celltypist/   README, scripts/ (01-08), figures/
+  scarlet/      README, scripts/ (01-04), figures/
+```
+
+Previous: [1. Pre-processing](../01_preprocessing) · Next: [3. Trajectory](../03_trajectory)

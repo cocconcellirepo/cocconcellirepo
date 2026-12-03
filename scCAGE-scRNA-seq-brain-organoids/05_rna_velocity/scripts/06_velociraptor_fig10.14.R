@@ -8,7 +8,7 @@
 # Differences from the tutorial:
 #   - velo.out is not computed with velociraptor::scvelo(): it is our scVelo model
 #     (results/velocity/scvelo/<sample>_scvelo.h5ad), read with zellkonverter::readH5AD.
-#   - the t-SNE is the t-SNE of the joint PCA (02_celltypist/scripts/05_tsne.R).
+#   - the t-SNE is the t-SNE of the joint PCA (02_celltypeannotation/celltypist/scripts/05_tsne.R).
 #   - pseudotime = scv.tl.velocity_pseudotime on the same model (the function that
 #     velociraptor::scvelo() calls), from 05_velocity_pseudotime.py.
 # The pseudotime goes from 0 to 1 within each sample. Colour scale limited to the 5th and

@@ -4,7 +4,7 @@
 # Same arrows as the streams on UMAP_A of 03_scvelo_velocity.py: the models are read from
 # results/velocity/scvelo/<sample>_scvelo.h5ad (same genes, neighbours, fit and
 # velocity_graph), nothing is computed again. The only change is the map: the arrows are
-# projected on the t-SNE of the joint PCA (02_celltypist/scripts/05_tsne.R).
+# projected on the t-SNE of the joint PCA (02_celltypeannotation/celltypist/scripts/05_tsne.R).
 # In a t-SNE the local neighbours are kept, but the distances between far islands
 # are not meaningful. The .h5ad files are only read.
 # Run from the project folder, with the timepoints as arguments:

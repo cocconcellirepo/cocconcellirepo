@@ -1,6 +1,6 @@
 # =============================================================================
 # SCARLET identities on the shared UMAP_A, CTT | PAT, one figure per timepoint
-# Labels from 11_scarlet_labels.R (best call + scarlet_top1 for the refused cells).
+# Labels from 03_scarlet_labels.R (best call + scarlet_top1 for the refused cells).
 # Author: Gaia Cocconcelli
 # Output (results/celltypist/scarlet/): T<t>_UMAP_A_SCARLET_best_top1.png
 # =============================================================================
@@ -10,7 +10,7 @@ suppressMessages({library(SingleCellExperiment); library(ggplot2)})
 source("config.R")
 sc_path <- file.path(ct_path, "scarlet")
 
-# CellTypist colours (03_celltypist_plots.R)
+# CellTypist colours (../celltypist/scripts/03_celltypist_plots.R)
 pal <- c("stem cells" = "#1f77b4", "neuroectodermal-like cells" = "#2ca02c",
          "NSC" = "#d62728", "radial glia" = "#0000CD",
          "midbrain/hindbrain" = "#E68FAC", "G2M/S NPCs" = "#654522",

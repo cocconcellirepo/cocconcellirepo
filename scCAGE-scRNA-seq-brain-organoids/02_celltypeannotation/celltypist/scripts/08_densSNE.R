@@ -12,7 +12,7 @@
 # Labels: T<t>_CellTypist_labels_2models_stemthr0.1.csv of 03_celltypist_plots.R
 # (column type). The joint .rds files are only read.
 # Run from the project folder:
-#   Rscript 02_celltypist/scripts/08_densSNE.R
+#   Rscript 02_celltypeannotation/celltypist/scripts/08_densSNE.R
 # Output (results/tSNE/densSNE_2models/): T<t>_shared_densSNE_CellTypist_2models_stemthr0.1.png
 #                       T<t>_densSNE_2models.rds (coordinates and label per cell)
 # =============================================================================

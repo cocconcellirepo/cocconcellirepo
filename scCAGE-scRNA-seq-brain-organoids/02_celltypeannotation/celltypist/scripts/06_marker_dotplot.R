@@ -21,7 +21,7 @@
 # The first version of this plot used the first labelling (stem cells 1/2/3).
 # The joint .rds files are only read.
 # Run from the project folder, with the timepoints as arguments:
-#   Rscript 02_celltypist/scripts/06_marker_dotplot.R 0 1 2 3 4
+#   Rscript 02_celltypeannotation/celltypist/scripts/06_marker_dotplot.R 0 1 2 3 4
 # Output (results/marker_dotplot/labels_2models/): T<t>_marker_dotplot.png, T<t>_markers_top50.csv (top 50 per identity)
 # =============================================================================
 

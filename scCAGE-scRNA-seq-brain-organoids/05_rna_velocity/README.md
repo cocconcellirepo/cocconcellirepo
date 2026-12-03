@@ -2,7 +2,7 @@
 
 Spliced and unspliced counts for every library, a dynamical scVelo model per sample (T0-T4), and the
 arrows drawn on the same maps as the cell types: the shared UMAP_A of [step 1](../01_preprocessing) and
-the t-SNE of [step 2](../02_celltypist). Labels and colours are the CellTypist ones of step 2.
+the t-SNE of [step 2](../02_celltypeannotation). Labels and colours are the CellTypist ones of step 2.
 
 ## Pipeline
 

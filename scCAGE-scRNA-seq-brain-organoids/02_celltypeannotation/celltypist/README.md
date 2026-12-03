@@ -1,4 +1,4 @@
-# 2. Cell type annotation with CellTypist
+# 2a. Cell type annotation with CellTypist
 
 Cell type annotation of single-cell 5′-end RNA-seq (scCAGE-seq, 10x Genomics 5′) of human brain
 organoids with CellTypist (Domínguez Conde et al. 2022), using models trained on a public reference:
@@ -8,7 +8,7 @@ window can match, and two models are trained: one for T0-T2, one for T3-T4.
 
 Two genotypes, a patient-derived line (PAT) and its isogenic corrected control (CTT), at five
 timepoints (T0 = day 0, iPSCs; T1 = day 5; T2 = day 8; T3 = day 13; T4 = day 20). The input cells and maps come from
-[step 1](../01_preprocessing).
+[step 1](../../01_preprocessing).
 
 *The labelling is being updated. Several tests are still to be done, and the labels are checked against my own
 study of the markers, which constrains the final choice. All the figures below use the labels of the two
@@ -167,88 +167,27 @@ coloured on its own and Unassigned below 0.4. Plain t-SNE of `05_tsne.R`. Kept f
 
 </details>
 
-## Comparison with SCARLET
-
-As an independent check of the CellTypist labels, the same Kanton references were used with SCARLET
-(scarlet-sc v0.6.3, a public beta; [github.com/matteo14c/scarlet-sc](https://github.com/matteo14c/scarlet-sc)).
-SCARLET looks only at whether the marker genes of each identity are detected in a cell, and it refuses a
-call when the background (the average cell of the same library) explains the cell as well as any identity.
-
-```
-results/celltypist (01_export_for_celltypist.R)
-  └─ 09_scarlet_inputs.py      queries T0-T4 and the two references, cut and merged as for CellTypist
-       └─ 10_scarlet_transfer.sh   one transfer per timepoint, CTT and PAT as separate origins
-            └─ 11_scarlet_labels.R     best call + most likely identity for the refused cells, composition
-                 └─ 12_scarlet_umap.R      labels on UMAP_A, CTT | PAT
-```
-
-| Choice | What | Why |
-|---|---|---|
-| Reference | pre1M for T0-T2 (11,715 cells, 3 identities), early1M for T3-T4 (16,732 cells, 8 identities), built with the same rules as the CellTypist models | the two methods give the same identities, so the labels can be compared directly |
-| Origin | each library on its own (`--origin-col sample`) | depth matching, refinement and the transfer check are done per library |
-| Draws | one (`--draws 1`) | with the default 10 draws a call has to come out the same in 8 of them, and many cells were left without a call; I preferred to label as many cells as possible, giving up this stability check |
-| Refused cells | given their most likely identity (`scarlet_top1`, the forced call) | cells refused because the background explains them as well as any identity: 20.1% of the cells at T0, 11.0% at T1, 10.9% at T2, 8.1% at T3, 5.5% at T4 |
-
-How often the forced call is right, from SCARLET's own cross-validation on the reference cells
-(`Top1_check.csv`; measured on the reference, not on our cells):
-
-| Reference | Forced call correct, all cells | Reference cells refused as background | Forced call correct among them |
-|---|---|---|---|
-| pre1M (T0-T2) | 96.2% | 604 | 75.2% |
-| early1M (T3-T4) | 91.2% | 186 | 49.5% |
-
-At T3-T4 the forced call is therefore a weak label, but it concerns only 8.1% and 5.5% of the cells.
-
-Other attempts, not in the scripts: the whole Kanton timecourse as reference (most refused cells were
-ambiguous between subclusters of the same identity, e.g. stem cells 1/2/3), the default 10 draws, and the
-HNOCA atlas (He et al. 2024) as reference, which called almost every T0-T2 cell neuroepithelium.
-
-The composition agrees with CellTypist: at T3-T4 PAT is mostly NSC, while CTT has more identities
-(radial glia, midbrain/hindbrain, G2M/S NPCs and, at T3, mesenchymal-like cells).
-
-<img src="figures/Composition_10samples_SCARLET_best_top1.png" width="700">
-
-| T0 | T1 | T2 |
-|---|---|---|
-| <img src="figures/T0_UMAP_A_SCARLET_best_top1.png" width="260"> | <img src="figures/T1_UMAP_A_SCARLET_best_top1.png" width="260"> | <img src="figures/T2_UMAP_A_SCARLET_best_top1.png" width="260"> |
-
-| T3 | T4 |
-|---|---|
-| <img src="figures/T3_UMAP_A_SCARLET_best_top1.png" width="260"> | <img src="figures/T4_UMAP_A_SCARLET_best_top1.png" width="260"> |
-
 ## Run it
 
 From the project folder, with the Kanton et al. 2019 timecourse in
 `data/timecourse_human_singlecells_GRCh38.rds` (not included) and the output of step 1:
 
 ```r
-source("02_celltypist/scripts/01_export_for_celltypist.R")
+source("02_celltypeannotation/celltypist/scripts/01_export_for_celltypist.R")
 ```
 ```bash
 pip install -r requirements.txt
-python 02_celltypist/scripts/02_celltypist_annotation.py
+python 02_celltypeannotation/celltypist/scripts/02_celltypist_annotation.py
 ```
 ```r
-source("02_celltypist/scripts/03_celltypist_plots.R")
-source("02_celltypist/scripts/04_marker_check.R")
-source("02_celltypist/scripts/05_tsne.R")
-source("02_celltypist/scripts/07_marker_background.R")
+source("02_celltypeannotation/celltypist/scripts/03_celltypist_plots.R")
+source("02_celltypeannotation/celltypist/scripts/04_marker_check.R")
+source("02_celltypeannotation/celltypist/scripts/05_tsne.R")
+source("02_celltypeannotation/celltypist/scripts/07_marker_background.R")
 ```
 ```bash
-Rscript 02_celltypist/scripts/06_marker_dotplot.R 0 1 2 3 4
-Rscript 02_celltypist/scripts/08_densSNE.R
-```
-
-SCARLET needs Python >= 3.11, in its own environment:
-
-```bash
-pip install "scarlet-sc[report] @ git+https://github.com/matteo14c/scarlet-sc@v0.6.3"
-python 02_celltypist/scripts/09_scarlet_inputs.py
-bash 02_celltypist/scripts/10_scarlet_transfer.sh
-```
-```r
-source("02_celltypist/scripts/11_scarlet_labels.R")
-source("02_celltypist/scripts/12_scarlet_umap.R")
+Rscript 02_celltypeannotation/celltypist/scripts/06_marker_dotplot.R 0 1 2 3 4
+Rscript 02_celltypeannotation/celltypist/scripts/08_densSNE.R
 ```
 
 R with SingleCellExperiment, Seurat, Matrix, scater, scran, densvis, ggplot2.
@@ -261,9 +200,5 @@ R with SingleCellExperiment, Seurat, Matrix, scater, scran, densvis, ggplot2.
   density-preserving data visualization. Nat Biotechnol (2021).
 - Domínguez Conde C, et al. Cross-tissue immune cell analysis reveals tissue-specific features in
   humans. Science 376, eabl5197 (2022). https://doi.org/10.1126/science.abl5197
-- He Z, et al. An integrated transcriptomic cell atlas of human neural organoids. Nature 635, 690-698
-  (2024). https://doi.org/10.1038/s41586-024-08172-8
-- SCARLET (scarlet-sc), Traversa, Kaftalli, Canevotti, Rossi, Pesole, Chiara.
-  https://github.com/matteo14c/scarlet-sc (public beta, v0.6.3)
 
-Next: [3. Trajectory](../03_trajectory)
+Next: [2b. SCARLET](../scarlet) · [3. Trajectory](../../03_trajectory)

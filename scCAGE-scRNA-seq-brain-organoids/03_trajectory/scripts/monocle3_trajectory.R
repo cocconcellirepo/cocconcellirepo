@@ -13,7 +13,7 @@
 # no integration -> NormalizeData -> 2,000 variable genes (vst) -> ScaleData ->
 # PCA (30 PCs) -> UMAP (dims 1:30) -> cluster_cells -> learn_graph -> order_cells.
 # Labels: CellTypist, the two retrained models (column type of
-# 02_celltypist/scripts/03_celltypist_plots.R). They only set the colours and the
+# 02_celltypeannotation/celltypist/scripts/03_celltypist_plots.R). They only set the colours and the
 # root cells: the maps and the graph do not depend on them. Rerun with these
 # labels, the pseudotime is the same as with the first labelling, because the
 # root falls on the same node of the graph.
@@ -41,7 +41,7 @@ runs <- list(
   list(run = 1, days = 0:2, root_day = "T0", root_types = "stem cells"),
   list(run = 2, days = 3:4, root_day = "T3", root_types = "NSC"))
 
-## ---- palette: the same as 02_celltypist/scripts/03_celltypist_plots.R ----
+## ---- palette: the same as 02_celltypeannotation/celltypist/scripts/03_celltypist_plots.R ----
 pal <- c("stem cells" = "#1f77b4", "neuroectodermal-like cells" = "#2ca02c",
          "NSC" = "#d62728", "radial glia" = "#0000CD",
          "midbrain/hindbrain" = "#E68FAC", "G2M/S NPCs" = "#654522",

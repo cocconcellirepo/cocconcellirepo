@@ -8,7 +8,7 @@ topology test allows. Cells and maps come from [step 1](../01_preprocessing); id
 CellTypist labels (column `type`) of the two retrained models, one for T0-T2 and one for T3-T4.
 
 *Work in progress: the analysis is still being studied, several parts are exploratory, and the cell labels
-it starts from are being updated (see [step 2](../02_celltypist)).*
+it starts from are being updated (see [step 2](../02_celltypeannotation)).*
 
 ## Pipeline
 

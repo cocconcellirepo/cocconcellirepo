@@ -6,7 +6,7 @@
 # "Trajectory Analysis", slingshot section:
 # the curve is fitted on the 50 PCs of the joint object (same PCA as UMAP_A,
 # gene HVGs, CC.Difference regressed) and then only DRAWN on the maps with
-# embedCurves(): on UMAP_A and on the t-SNE of 02_celltypist/scripts/05_tsne.R.
+# embedCurves(): on UMAP_A and on the t-SNE of 02_celltypeannotation/celltypist/scripts/05_tsne.R.
 # OSCA uses the PCs because UMAP and t-SNE distort the distances between groups of cells.
 # Cells in the trajectory (CellTypist, stem threshold 0.1):
 # stem cells 1 + stem cells 2 merged in one group "stem cells" (root, start.clus),

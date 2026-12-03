@@ -2,7 +2,7 @@
 
 One map per genotype **and per sequencing run**, with a principal graph and a pseudotime, then a
 slingshot curve inside each early timepoint. Cells, counts and labels come from
-[step 1](../01_preprocessing) and [step 2](../02_celltypist).
+[step 1](../01_preprocessing) and [step 2](../02_celltypeannotation).
 
 ## Why the days are not all in one map
 
@@ -83,7 +83,7 @@ to the first run with the first labelling, because the root falls on the same no
 ## Slingshot inside each timepoint
 
 A second, simpler view: one slingshot fit per genotype inside each timepoint, T0-T4, on the CellTypist
-labels of the two retrained models (see [step 2](../02_celltypist)). Each timepoint is a pair of
+labels of the two retrained models (see [step 2](../02_celltypeannotation)). Each timepoint is a pair of
 libraries from the same run, so this view is not affected by the split above. These are the fits
 compared between the genotypes in [step 7](../07_differential_trajectory), where the topology test
 decides at which timepoints CTT and PAT can share one fit; the code is
@@ -127,7 +127,7 @@ it is replaced by the per-genotype fits above.
 ## Sensitivity analysis: Harmony on the sequencing run
 
 *Work in progress and exploratory: the joint map and its Harmony correction are still being studied, and the
-labels used here are being updated (see [step 2](../02_celltypist)).*
+labels used here are being updated (see [step 2](../02_celltypeannotation)).*
 
 The maps above keep the two runs apart on purpose. To see how much of the picture depends on that
 choice, the five days of each genotype were put in one joint map (`scripts/monocle3_joint_map.R`: the five
@@ -233,7 +233,7 @@ runs on its own:
 Rscript 03_trajectory/scripts/monocle3_trajectory.R
 ```
 
-Slingshot, after `02_celltypist/scripts/05_tsne.R`:
+Slingshot, after `02_celltypeannotation/celltypist/scripts/05_tsne.R`:
 
 ```r
 source("03_trajectory/scripts/slingshot_pseudotime.R")

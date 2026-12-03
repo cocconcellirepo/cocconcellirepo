@@ -1,14 +1,14 @@
 #!/bin/bash
 # =============================================================================
 # SCARLET transfer, one run per timepoint: kanton_pre1M for T0-T2,
-# kanton_early1M for T3-T4 (09_scarlet_inputs.py)
+# kanton_early1M for T3-T4 (01_scarlet_inputs.py)
 # Author: Gaia Cocconcelli
 # CTT and PAT are separate origins (--origin-col sample): depth matching,
 # refinement and the transfer check are done for each library on its own.
 # One draw (--draws 1): with the default 10 draws a call must come out the same
 # in 8 of them, and many cells were left without a call; here every cell keeps
 # the call of its draw. The other options are the defaults; --report also
-# writes the self-assessment on the reference used by 11_scarlet_labels.R.
+# writes the self-assessment on the reference used by 03_scarlet_labels.R.
 # Run from the project folder, in an environment with scarlet-sc (Python >= 3.11).
 # Output: results/celltypist/scarlet/T<t>_transfer/
 # =============================================================================

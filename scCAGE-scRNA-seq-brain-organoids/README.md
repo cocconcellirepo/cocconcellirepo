@@ -12,7 +12,7 @@ exploratory, and the cell labelling is being updated, so steps 2, 3 and 7 will c
 | Step | What it does | Main tools |
 |---|---|---|
 | [1. Pre-processing](01_preprocessing) | QC, doublet removal, normalization, cell cycle scores; one shared map per timepoint, without batch correction | scater, scran, scDblFinder, batchelor |
-| [2. Cell type annotation](02_celltypist) | two CellTypist models trained on the Kanton et al. 2019 organoid timecourse (T0-T2 and T3-T4); labels, composition, marker check, marker background of the neuroectodermal-like cells; comparison with SCARLET on the same references; labelling being updated | CellTypist, SCARLET, scanpy, scran, ggplot2 |
+| [2. Cell type annotation](02_celltypeannotation) | 2a: two CellTypist models trained on the Kanton et al. 2019 organoid timecourse (T0-T2 and T3-T4); labels, composition, marker check, marker background of the neuroectodermal-like cells. 2b: the same references used with SCARLET; labelling being updated | CellTypist, SCARLET, scanpy, scran, ggplot2 |
 | [3. Trajectory](03_trajectory) | pseudotime across the five timepoints, one map per genotype, with a numbered path computed from the principal graph; one slingshot fit per genotype inside each timepoint (T0-T4); Harmony on the sequencing run as a sensitivity analysis | monocle3, slingshot, igraph, ggrepel, harmony |
 | [4. Regulatory elements](04_tCRE_SCAFE) | transcribed cis-regulatory elements from the 5′ signal, a common set for all samples, and maps built on regulatory elements only | SCAFE, scran, batchelor |
 | [5. RNA velocity](05_rna_velocity) | spliced / unspliced counts, one dynamical model per sample, arrows on UMAP_A and t-SNE, velocity pseudotime and latent time | velocyto, scVelo, velociraptor |
@@ -30,7 +30,7 @@ library effects: differences between samples are read as descriptive, not tested
 config.R        paths and sample table, used by all the R scripts
 samples.csv     labels and expected doublet rate of each library
 requirements.txt  Python packages for steps 2 and 5
-01_preprocessing/  02_celltypist/  03_trajectory/  04_tCRE_SCAFE/  05_rna_velocity/
+01_preprocessing/  02_celltypeannotation/  03_trajectory/  04_tCRE_SCAFE/  05_rna_velocity/
 06_allele_specific/  07_differential_trajectory/     README, scripts/, figures/
 ```
 

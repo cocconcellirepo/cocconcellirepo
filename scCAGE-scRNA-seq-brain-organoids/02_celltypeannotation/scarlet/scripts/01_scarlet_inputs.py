@@ -4,10 +4,10 @@
 # SCARLET (scarlet-sc, github.com/matteo14c/scarlet-sc) reads raw counts
 # (cells x genes) and looks only at whether a gene is detected in a cell.
 # Queries: the QC-passed singlets of each timepoint, CTT and PAT together
-#   (results/celltypist/joint_T<t>, written by 01_export_for_celltypist.R).
+#   (results/celltypist/joint_T<t>, written by ../celltypist/scripts/01_export_for_celltypist.R).
 # References: the Kanton timecourse (results/celltypist/ref_kanton_cluster)
 #   cut and merged with the same rules as the two CellTypist models
-#   (02_celltypist_annotation.py):
+#   (../celltypist/scripts/02_celltypist_annotation.py):
 #     pre1M   (for T0-T2): iPSCs, EB, Neuroectoderm, Neuroepithelium
 #     early1M (for T3-T4): the same stages + Organoid-1M
 #   subclusters that differ only by a trailing number are merged, NSC/radial

@@ -1,7 +1,7 @@
 # =============================================================================
 # SCARLET labels for every cell, check of the forced call, composition
 # Author: Gaia Cocconcelli
-# Label: the best call of 10_scarlet_transfer.sh and, for the cells refused
+# Label: the best call of 02_scarlet_transfer.sh and, for the cells refused
 # because the background explains them as well as any identity, their most
 # likely identity (scarlet_top1, the identity with the highest likelihood once
 # the background is left aside; SCARLET calls it the forced call).
@@ -22,7 +22,7 @@ suppressMessages(library(ggplot2))
 source("config.R")
 sc_path <- file.path(ct_path, "scarlet")
 samp_lev <- paste0(c("CTT", "PAT"), rep(0:4, each = 2))
-# CellTypist colours (03_celltypist_plots.R)
+# CellTypist colours (../celltypist/scripts/03_celltypist_plots.R)
 pal <- c("stem cells" = "#1f77b4", "neuroectodermal-like cells" = "#2ca02c",
          "NSC" = "#d62728", "radial glia" = "#0000CD",
          "midbrain/hindbrain" = "#E68FAC", "G2M/S NPCs" = "#654522",
