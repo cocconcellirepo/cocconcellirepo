@@ -1,0 +1,10 @@
+"day","lineage","branch","end_identity","length"
+"T0",1,"stem cells > neuroectodermal-like cells > NSC","NSC",99.5
+"T1",1,"stem cells > neuroectodermal-like cells > NSC","NSC",81
+"T2",1,"stem cells > neuroectodermal-like cells > NSC","NSC",68.7
+"T3",1,"neuroectodermal-like cells > NSC > G2M/S NPCs > midbrain/hindbrain","midbrain/hindbrain",144.8
+"T3",2,"neuroectodermal-like cells > NSC > G2M/S NPCs > radial glia","radial glia",115.8
+"T3",3,"neuroectodermal-like cells > NSC > G2M/S NPCs > mesenchymal-like cells","mesenchymal-like cells",122.1
+"T4",1,"neuroectodermal-like cells > NSC > midbrain/hindbrain > ventral progenitors and neurons","ventral progenitors and neurons",103
+"T4",2,"neuroectodermal-like cells > NSC > G2M/S NPCs > radial glia","radial glia",84.2
+"T4",3,"neuroectodermal-like cells > NSC > mesenchymal-like cells","mesenchymal-like cells",86.2

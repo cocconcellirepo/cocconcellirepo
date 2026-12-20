@@ -1,0 +1,19 @@
+"day","genotype","root","lineage","branch","end_identity","cells_on_lineage","cells_only_this_lineage","curve_length"
+"T0","CTT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",8337,8337,102.1469168436
+"T0","PAT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",8439,8439,96.0873358385176
+"T1","CTT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",8786,8786,83.3672422685866
+"T1","PAT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",7939,7939,69.4694757389765
+"T2","CTT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",9004,9004,78.2156963022856
+"T2","PAT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",7121,7121,58.5592769588425
+"T3","CTT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC > G2M/S NPCs > radial glia","radial glia",8483,8039,117.105387077407
+"T3","CTT","neuroectodermal-like cells",2,"neuroectodermal-like cells > midbrain/hindbrain","midbrain/hindbrain",2922,2646,157.819809425481
+"T3","CTT","neuroectodermal-like cells",3,"neuroectodermal-like cells > mesenchymal-like cells","mesenchymal-like cells",2195,1815,127.476152965137
+"T3","PAT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC","NSC",12961,5323,102.369410193574
+"T3","PAT","neuroectodermal-like cells",2,"neuroectodermal-like cells > G2M/S NPCs","G2M/S NPCs",7662,22,104.523712670902
+"T4","CTT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC > midbrain/hindbrain > ventral progenitors and neurons","ventral progenitors and neurons",9335,1350,118.125544347948
+"T4","CTT","neuroectodermal-like cells",2,"neuroectodermal-like cells > NSC > G2M/S NPCs","G2M/S NPCs",10498,1400,89.257800352455
+"T4","CTT","neuroectodermal-like cells",3,"neuroectodermal-like cells > NSC > radial glia","radial glia",9463,467,92.1002562847834
+"T4","CTT","neuroectodermal-like cells",4,"neuroectodermal-like cells > NSC > mesenchymal-like cells","mesenchymal-like cells",8892,363,99.4664060751688
+"T4","PAT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC > midbrain/hindbrain","midbrain/hindbrain",11828,469,117.709075551801
+"T4","PAT","neuroectodermal-like cells",2,"neuroectodermal-like cells > NSC > G2M/S NPCs","G2M/S NPCs",11769,167,83.5411375611494
+"T4","PAT","neuroectodermal-like cells",3,"neuroectodermal-like cells > NSC > mesenchymal-like cells","mesenchymal-like cells",11673,251,85.2096297304804

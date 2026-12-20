@@ -1,0 +1,14 @@
+"day","group","CTT","PAT","pct_CTT","pct_PAT"
+"T0","single lineage",8337,8439,100,100
+"T1","single lineage",8786,7939,100,100
+"T2","single lineage",9004,7121,100,100
+"T3","before the split",7686,12986,59.8,99.8
+"T3","between branches",162,1,1.3,0
+"T3","only: mesenchymal-like cells",1781,0,13.8,0
+"T3","only: midbrain/hindbrain",2673,13,20.8,0.1
+"T3","only: radial glia",560,6,4.4,0
+"T4","before the split",7475,11565,59.8,94
+"T4","between branches",1415,74,11.3,0.6
+"T4","only: mesenchymal-like cells",71,25,0.6,0.2
+"T4","only: radial glia",2174,192,17.4,1.6
+"T4","only: ventral progenitors and neurons",1355,448,10.8,3.6

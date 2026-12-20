@@ -1,0 +1,45 @@
+"day","identity","genotype","cells","median_pseudotime","previous_slingAvgPseudotime"
+"T0","neuroectodermal-like cells","CTT",3848,0.393,0.393
+"T0","neuroectodermal-like cells","PAT",4210,0.379,0.379
+"T0","NSC","CTT",953,0.489,0.489
+"T0","NSC","PAT",961,0.504,0.504
+"T0","stem cells","CTT",3536,0.144,0.144
+"T0","stem cells","PAT",3268,0.121,0.121
+"T1","neuroectodermal-like cells","CTT",1839,0.401,0.401
+"T1","neuroectodermal-like cells","PAT",1603,0.25,0.25
+"T1","NSC","CTT",2561,0.776,0.776
+"T1","NSC","PAT",360,0.895,0.895
+"T1","stem cells","CTT",4386,0.173,0.173
+"T1","stem cells","PAT",5976,0.134,0.134
+"T2","neuroectodermal-like cells","CTT",6871,0.244,0.244
+"T2","neuroectodermal-like cells","PAT",6683,0.33,0.33
+"T2","NSC","CTT",1121,0.747,0.747
+"T2","NSC","PAT",122,0.714,0.714
+"T2","stem cells","CTT",1012,0.104,0.104
+"T2","stem cells","PAT",316,0.131,0.131
+"T3","G2M/S NPCs","CTT",2625,0.637,0.644
+"T3","G2M/S NPCs","PAT",26,0.432,0.432
+"T3","mesenchymal-like cells","CTT",1585,0.784,0.784
+"T3","mesenchymal-like cells","PAT",0,NA,NA
+"T3","midbrain/hindbrain","CTT",2662,0.802,0.802
+"T3","midbrain/hindbrain","PAT",15,NA,NA
+"T3","neuroectodermal-like cells","CTT",232,0.585,0.568
+"T3","neuroectodermal-like cells","PAT",609,0.397,0.397
+"T3","NSC","CTT",5165,0.639,0.64
+"T3","NSC","PAT",12348,0.51,0.51
+"T3","radial glia","CTT",593,0.747,0.717
+"T3","radial glia","PAT",8,NA,NA
+"T4","G2M/S NPCs","CTT",2828,0.542,0.542
+"T4","G2M/S NPCs","PAT",595,0.467,0.466
+"T4","mesenchymal-like cells","CTT",48,0.539,0.545
+"T4","mesenchymal-like cells","PAT",26,0.487,0.487
+"T4","midbrain/hindbrain","CTT",1003,0.861,0.861
+"T4","midbrain/hindbrain","PAT",386,0.789,0.79
+"T4","neuroectodermal-like cells","CTT",30,0.506,0.504
+"T4","neuroectodermal-like cells","PAT",157,0,0
+"T4","NSC","CTT",7498,0.565,0.569
+"T4","NSC","PAT",11116,0.416,0.417
+"T4","radial glia","CTT",840,0.56,0.56
+"T4","radial glia","PAT",13,NA,NA
+"T4","ventral progenitors and neurons","CTT",243,0.8,0.8
+"T4","ventral progenitors and neurons","PAT",11,NA,NA
