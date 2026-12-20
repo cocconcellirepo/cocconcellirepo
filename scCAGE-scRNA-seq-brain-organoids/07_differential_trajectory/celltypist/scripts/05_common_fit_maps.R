@@ -4,7 +4,9 @@
 # Two panels CTT | PAT with the same curves and the same colour scale, since
 # the fit is one. Colour: slingPseudotime on the lineage with the largest weight,
 # as in 03_maps_per_genotype.R. Cells left out of the fit in grey.
-# Run: Rscript 07_differential_trajectory/celltypist/scripts/05_common_fit_maps.R 0 1 2 3 4
+# Run: Rscript 07_differential_trajectory/celltypist/scripts/05_common_fit_maps.R 0
+#   (only T0 is drawn: from T1 the topologyTest rejects one common trajectory, so the
+#   same curves on both genotypes would be misleading; any timepoint can still be given)
 # Output: results/condiments/joint_T<t>/celltypist/T<t>_UMAP_A_slingshot_celltypist_rootstem.png
 # =============================================================================
 

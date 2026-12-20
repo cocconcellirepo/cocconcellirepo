@@ -5,7 +5,9 @@
 # top with embedCurves(), to see where each lineage starts and ends. Open circle
 # = start of the curves (root side); numbers = end of each lineage, listed in
 # the caption.
-# Run: Rscript 07_differential_trajectory/celltypist/scripts/06_common_fit_identity_maps.R 0 1 2 3 4
+# Run: Rscript 07_differential_trajectory/celltypist/scripts/06_common_fit_identity_maps.R 0
+#   (only T0 is drawn: from T1 the topologyTest rejects one common trajectory, so the
+#   same curves on both genotypes would be misleading; any timepoint can still be given)
 # Output: results/condiments/joint_T<t>/celltypist/T<t>_UMAP_A_CellTypist_common_fit_rootstem.png
 # =============================================================================
 
