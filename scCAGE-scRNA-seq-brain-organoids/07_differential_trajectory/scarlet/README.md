@@ -82,13 +82,23 @@ that branch (medians 0.783 and 0.657), while on the whole trajectory PAT is behi
 | T3 | <img src="figures/T3_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="figures/T3_UMAP_A_SCARLET_by_genotype.png" width="400"> |
 | T4 | <img src="figures/T4_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="figures/T4_UMAP_A_SCARLET_by_genotype.png" width="400"> |
 
-| | Common fit, slingPseudotime | Identities, common curves | Cumulative distribution, all cells |
-|---|---|---|---|
-| T0 | <img src="figures/T0_UMAP_A_slingshot_scarlet_rootstem.png" width="300"> | <img src="figures/T0_UMAP_A_SCARLET_common_fit_rootstem.png" width="300"> | <img src="figures/T0_ecdf_common_fit_all_cells.png" width="300"> |
-| T1 | <img src="figures/T1_UMAP_A_slingshot_scarlet_rootstem.png" width="300"> | <img src="figures/T1_UMAP_A_SCARLET_common_fit_rootstem.png" width="300"> | <img src="figures/T1_ecdf_common_fit_all_cells.png" width="300"> |
-| T2 | <img src="figures/T2_UMAP_A_slingshot_scarlet_rootstem.png" width="300"> | <img src="figures/T2_UMAP_A_SCARLET_common_fit_rootstem.png" width="300"> | <img src="figures/T2_ecdf_common_fit_all_cells.png" width="300"> |
-| T3 | <img src="figures/T3_UMAP_A_slingshot_scarlet_rootstem.png" width="300"> | <img src="figures/T3_UMAP_A_SCARLET_common_fit_rootstem.png" width="300"> | <img src="figures/T3_ecdf_common_fit_all_cells.png" width="300"> |
-| T4 | <img src="figures/T4_UMAP_A_slingshot_scarlet_rootstem.png" width="300"> | <img src="figures/T4_UMAP_A_SCARLET_common_fit_rootstem.png" width="300"> | <img src="figures/T4_ecdf_common_fit_all_cells.png" width="300"> |
+Common fit drawn on the map, T0 only: at T0 the topologyTest does not reject one common trajectory for CTT
+and PAT (see [step 7](..)); from T1 it rejects it, so the same curves are not drawn on the two genotypes
+from T1 on (the test was run on the CellTypist identities; the same rule is used for both annotations).
+
+| | Common fit, slingPseudotime | Identities, common curves |
+|---|---|---|
+| T0 | <img src="figures/T0_UMAP_A_slingshot_scarlet_rootstem.png" width="400"> | <img src="figures/T0_UMAP_A_SCARLET_common_fit_rootstem.png" width="400"> |
+
+Cumulative distribution of all cells on the common fit (one scale of pseudotime per day, a description):
+
+| T0 | T1 | T2 |
+|---|---|---|
+| <img src="figures/T0_ecdf_common_fit_all_cells.png" width="260"> | <img src="figures/T1_ecdf_common_fit_all_cells.png" width="260"> | <img src="figures/T2_ecdf_common_fit_all_cells.png" width="260"> |
+
+| T3 | T4 |
+|---|---|
+| <img src="figures/T3_ecdf_common_fit_all_cells.png" width="260"> | <img src="figures/T4_ecdf_common_fit_all_cells.png" width="260"> |
 
 T4, cumulative distribution per branch (cells on one branch only):
 
@@ -103,8 +113,8 @@ Rscript 07_differential_trajectory/scarlet/scripts/01_slingshot_per_genotype.R 0
 Rscript 07_differential_trajectory/scarlet/scripts/02_common_fit.R 0 1 2 3 4
 Rscript 07_differential_trajectory/scarlet/scripts/03_maps_per_genotype.R
 Rscript 07_differential_trajectory/scarlet/scripts/04_identity_maps_per_genotype.R 1 2 3 4
-Rscript 07_differential_trajectory/scarlet/scripts/05_common_fit_maps.R 0 1 2 3 4
-Rscript 07_differential_trajectory/scarlet/scripts/06_common_fit_identity_maps.R 0 1 2 3 4
+Rscript 07_differential_trajectory/scarlet/scripts/05_common_fit_maps.R 0
+Rscript 07_differential_trajectory/scarlet/scripts/06_common_fit_identity_maps.R 0
 Rscript 07_differential_trajectory/scarlet/scripts/07_common_fit_progression.R 0 1 2 3 4
 Rscript 07_differential_trajectory/scarlet/scripts/08_identity_medians.R
 Rscript 07_differential_trajectory/scarlet/scripts/09_trunk_check_T3_T4.R
