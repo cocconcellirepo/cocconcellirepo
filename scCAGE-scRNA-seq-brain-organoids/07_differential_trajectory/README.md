@@ -25,8 +25,8 @@ T<t>_joint.rds (50 PCs, UMAP_A) + labels of the timepoint
   │    ├─ 03_maps_per_genotype.R          maps coloured by slingPseudotime
   │    └─ 04_identity_maps_per_genotype.R identities with the curves of each genotype
   └─ 02_common_fit.R                  one fit for CTT and PAT together, T0-T4 (comparison)
-       ├─ 05_common_fit_maps.R            maps coloured by slingPseudotime, one scale
-       ├─ 06_common_fit_identity_maps.R   identities with the common curves
+       ├─ 05_common_fit_maps.R            maps coloured by slingPseudotime, one scale (T0 only)
+       ├─ 06_common_fit_identity_maps.R   identities with the common curves (T0 only)
        ├─ 07_common_fit_progression.R     cumulative distributions, KS statistic, cells per branch group
        ├─ 08_identity_medians.R           median pseudotime of each identity per genotype
        └─ 09_trunk_check_T3_T4.R          are the cells on more than one lineage on a shared trunk?
@@ -64,7 +64,9 @@ At T3 the test stopped with an error while refitting the permuted trajectories (
 mesenchymal-like cells, 15 in midbrain/hindbrain and 8 in radial glia). From T1 on, one common
 trajectory is therefore not supported by the test, and the common fit is used as a **description**: one
 scale of pseudotime on which the positions of the two genotypes can be compared, not a test of a shared
-trajectory.
+trajectory. For the same reason the common curves are drawn on the maps only at T0: from T1, the
+same curves on CTT and PAT would draw one trajectory where the test rejects it. The topologyTest was
+run on the CellTypist identities; the same rule is applied to SCARLET.
 
 ## Main results, the two annotations side by side
 
