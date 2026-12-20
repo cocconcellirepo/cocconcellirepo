@@ -1,7 +1,7 @@
 # 3. Trajectory and pseudotime with monocle3 and slingshot
 
 One map per genotype **and per sequencing run**, with a principal graph and a pseudotime, then a
-slingshot curve inside each early timepoint. Cells, counts and labels come from
+slingshot fit inside each timepoint. Cells, counts and labels come from
 [step 1](../01_preprocessing) and [step 2](../02_celltypeannotation).
 
 ## Why the days are not all in one map
@@ -25,7 +25,7 @@ A correction of the run with Harmony does not bridge the gap either: see
 | Merge | the QC-passed cells of one genotype and one run, no integration | one object per genotype x run, so the pseudotime runs over days that are comparable |
 | Map | NormalizeData, 2,000 variable genes (vst), ScaleData, PCA (30 PCs), UMAP | the Seurat workflow of the Sanbomics monocle3 tutorial |
 | Graph | `cluster_cells`, `learn_graph(use_partition = FALSE)` | one connected trajectory, without separating the days into partitions |
-| Root | run 1: the graph node closest to most of the day-0 stem cells; run 2: the same, on the day-13 NSC | stem cells are essentially gone after day 8, and NSC is the starting identity already used for slingshot at the late days |
+| Root | run 1: the graph node closest to most of the day-0 stem cells; run 2: the same, on the day-13 NSC | stem cells are essentially gone after day 8 |
 | Maps | drawn with ggplot from the table of the cells | small legend and no outline on the cells, so the map stays the main element |
 
 ## Reading the maps
@@ -82,32 +82,35 @@ to the first run with the first labelling, because the root falls on the same no
 
 ## Slingshot inside each timepoint
 
-A second, simpler view: one slingshot fit per genotype inside each timepoint, T0-T4, on the CellTypist
-labels of the two retrained models (see [step 2](../02_celltypeannotation)). Each timepoint is a pair of
-libraries from the same run, so this view is not affected by the split above. These are the fits
-compared between the genotypes in [step 7](../07_differential_trajectory), where the topology test
-decides at which timepoints CTT and PAT can share one fit; the code is
-`07_differential_trajectory/scripts/01_slingshot_per_genotype.R`.
+A second, simpler view: one slingshot fit per genotype inside each timepoint, T0-T4. Each timepoint is a
+pair of libraries from the same run, so this view is not affected by the split above. The fits are run
+on the two annotations of [step 2](../02_celltypeannotation) with the same scripts and rules: SCARLET
+(best call after 10 draws, the main identities) and CellTypist (the two retrained models, as a check).
+The code, the common fit of CTT and PAT and the comparison of the genotypes are in
+[step 7](../07_differential_trajectory).
 
 | Choice | What | Why |
 |---|---|---|
 | Space | the curves are fitted on the 50 PCs of the joint object (the same PCA as UMAP_A) and only drawn on UMAP_A with `embedCurves` | UMAP distorts the distances between groups of cells |
-| Groups | every CellTypist identity with at least 20 cells in the genotype; Unassigned always left out | the fits of the two genotypes are independent, so they can end up with different groups and a different number of branches |
-| Root | stem cells at T0-T2, NSC at T3-T4 | at T3 there are fewer than 20 stem cells and at T4 none; NSC is the most represented identity at both days and in both genotypes |
-| Several lineages | colour = mean pseudotime over the lineages of a cell, only for the maps | as in OSCA; each lineage on its own is shown in step 7 for T3-T4 |
+| Groups | every identity with at least 20 cells in the genotype; unassigned cells always left out and drawn in grey | the fits of the two genotypes are independent, so they can end up with different groups and a different number of branches |
+| Root | the earliest of stem cells > neuroectodermal-like cells > NSC with at least 20 cells in the genotype | one rule for every day: stem cells at T0-T2; from T3 the stem cells are below 20 cells, so the fits start from neuroectodermal-like cells (SCARLET, T4 CTT: NSC) |
+| Colour | `slingPseudotime` on the lineage where the cell has the largest weight (`slingCurveWeights`, as.probs = TRUE) | the pseudotime of slingshot itself; before a split the lineages give the same value |
 
-Each curve has its own length, so pseudotime values from two separate fits are not compared directly
-between genotypes; how that comparison is done is described in step 7.
+Each curve has its own root and length, so the two colour scales of a map are not compared; the
+comparison between genotypes is made on one common fit in step 7.
 
-<img src="figures/T0_slingshot_per_genotype_UMAP_A.png" width="800">
+| | SCARLET | CellTypist |
+|---|---|---|
+| T0 | <img src="../07_differential_trajectory/scarlet/figures/T0_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="../07_differential_trajectory/celltypist/figures/T0_UMAP_A_slingshot_celltypist_by_genotype.png" width="400"> |
+| T1 | <img src="../07_differential_trajectory/scarlet/figures/T1_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="../07_differential_trajectory/celltypist/figures/T1_UMAP_A_slingshot_celltypist_by_genotype.png" width="400"> |
+| T2 | <img src="../07_differential_trajectory/scarlet/figures/T2_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="../07_differential_trajectory/celltypist/figures/T2_UMAP_A_slingshot_celltypist_by_genotype.png" width="400"> |
+| T3 | <img src="../07_differential_trajectory/scarlet/figures/T3_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="../07_differential_trajectory/celltypist/figures/T3_UMAP_A_slingshot_celltypist_by_genotype.png" width="400"> |
+| T4 | <img src="../07_differential_trajectory/scarlet/figures/T4_UMAP_A_slingshot_scarlet_by_genotype.png" width="400"> | <img src="../07_differential_trajectory/celltypist/figures/T4_UMAP_A_slingshot_celltypist_by_genotype.png" width="400"> |
 
-<img src="figures/T1_slingshot_per_genotype_UMAP_A.png" width="800">
-
-<img src="figures/T2_slingshot_per_genotype_UMAP_A.png" width="800">
-
-<img src="figures/T3_slingshot_per_genotype_UMAP_A.png" width="800">
-
-<img src="figures/T4_slingshot_per_genotype_UMAP_A.png" width="800">
+T0-T2 give the same picture with the two annotations: root stem cells and one lineage to NSC in both
+genotypes. From T3 they differ: with SCARLET CTT has one lineage at T3 and two at T4, with CellTypist
+three and four. PAT ends in NSC at T3 with both (with CellTypist a second curve, almost on top of
+the first, ends in G2M/S NPCs).
 
 <details>
 <summary>Previous version: one curve for CTT and PAT together, first labelling, days 0-8</summary>
