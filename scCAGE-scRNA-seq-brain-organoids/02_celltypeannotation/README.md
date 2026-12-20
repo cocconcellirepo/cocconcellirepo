@@ -7,12 +7,12 @@ Both methods are kept: they were two steps of the work, and their results are co
 | | Method | What it gives |
 |---|---|---|
 | [2a](celltypist) | CellTypist, two models trained on the reference | one label per cell, or Unassigned below the probability threshold |
-| [2b](scarlet) | SCARLET, label transfer on the same references | one label per cell, with the cells the background explains as well given their most likely identity |
+| [2b](scarlet) | SCARLET, label transfer on the same references, one transfer per library, best call after 10 draws | one label per cell, or unassigned when the background explains the cell as well or the draws disagree; these are the main identities of the slingshot analyses in steps 3 and 7 |
 
 ```
 02_celltypeannotation/
   celltypist/   README, scripts/ (01-08), figures/
-  scarlet/      README, scripts/ (01-04), figures/
+  scarlet/      README, scripts/ (01-05), figures/, reports/ (one SCARLET report per library)
 ```
 
 Previous: [1. Pre-processing](../01_preprocessing) · Next: [3. Trajectory](../03_trajectory)
