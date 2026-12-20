@@ -1,0 +1,7 @@
+"day","genotype","group","cells","pt_q05","pt_q25","pt_median","pt_q75","pt_q95","spread_median","spread_q95"
+"T4","CTT","before the split",6354,0.462,0.552,0.591,0.621,0.673,2.435,8.172
+"T4","CTT","only: mesenchymal-like cells",1085,0.644,0.689,0.726,0.759,0.794,NA,NA
+"T4","CTT","only: midbrain/hindbrain",3138,0.581,0.627,0.657,0.838,0.937,NA,NA
+"T4","PAT","before the split",8149,0.298,0.427,0.477,0.514,0.548,0.388,1.462
+"T4","PAT","only: mesenchymal-like cells",50,0.465,0.539,0.551,0.565,0.67,NA,NA
+"T4","PAT","only: midbrain/hindbrain",559,0.448,0.621,0.783,0.878,0.957,NA,NA

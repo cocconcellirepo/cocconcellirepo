@@ -1,0 +1,8 @@
+"day","group","CTT","PAT","pct_CTT","pct_PAT"
+"T0","single lineage",5578,6023,100,100
+"T1","single lineage",7221,6630,100,100
+"T2","single lineage",6486,6108,100,100
+"T3","single lineage",9296,10795,100,100
+"T4","before the split",6354,8149,60.1,93
+"T4","only: mesenchymal-like cells",1085,50,10.3,0.6
+"T4","only: midbrain/hindbrain",3138,559,29.7,6.4

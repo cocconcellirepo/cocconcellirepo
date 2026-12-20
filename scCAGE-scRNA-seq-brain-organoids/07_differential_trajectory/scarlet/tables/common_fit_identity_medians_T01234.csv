@@ -1,0 +1,45 @@
+"day","identity","genotype","cells","median_pseudotime","previous_slingAvgPseudotime"
+"T0","neuroectodermal-like cells","CTT",1231,0.387,0.387
+"T0","neuroectodermal-like cells","PAT",1641,0.39,0.39
+"T0","NSC","CTT",799,0.468,0.468
+"T0","NSC","PAT",778,0.477,0.477
+"T0","stem cells","CTT",3548,0.173,0.173
+"T0","stem cells","PAT",3604,0.162,0.162
+"T1","neuroectodermal-like cells","CTT",6,NA,NA
+"T1","neuroectodermal-like cells","PAT",141,0.392,0.392
+"T1","NSC","CTT",2278,0.756,0.756
+"T1","NSC","PAT",369,0.913,0.913
+"T1","stem cells","CTT",4937,0.19,0.19
+"T1","stem cells","PAT",6120,0.145,0.145
+"T2","neuroectodermal-like cells","CTT",3283,0.313,0.313
+"T2","neuroectodermal-like cells","PAT",4892,0.43,0.43
+"T2","NSC","CTT",1006,0.791,0.791
+"T2","NSC","PAT",158,0.723,0.723
+"T2","stem cells","CTT",2197,0.168,0.168
+"T2","stem cells","PAT",1058,0.19,0.19
+"T3","G2M/S NPCs","CTT",1061,0.525,0.525
+"T3","G2M/S NPCs","PAT",3,NA,NA
+"T3","mesenchymal-like cells","CTT",2082,0.945,0.945
+"T3","mesenchymal-like cells","PAT",0,NA,NA
+"T3","midbrain/hindbrain","CTT",2267,0.718,0.718
+"T3","midbrain/hindbrain","PAT",9,NA,NA
+"T3","neuroectodermal-like cells","CTT",49,0.312,0.312
+"T3","neuroectodermal-like cells","PAT",842,0.318,0.318
+"T3","NSC","CTT",2292,0.487,0.487
+"T3","NSC","PAT",9940,0.389,0.389
+"T3","radial glia","CTT",1545,0.538,0.538
+"T3","radial glia","PAT",1,NA,NA
+"T4","G2M/S NPCs","CTT",3401,0.596,0.597
+"T4","G2M/S NPCs","PAT",696,0.525,0.525
+"T4","mesenchymal-like cells","CTT",56,0.611,0.611
+"T4","mesenchymal-like cells","PAT",50,0.551,0.551
+"T4","midbrain/hindbrain","CTT",813,0.886,0.886
+"T4","midbrain/hindbrain","PAT",342,0.847,0.847
+"T4","neuroectodermal-like cells","CTT",5,NA,NA
+"T4","neuroectodermal-like cells","PAT",109,0.35,0.353
+"T4","NSC","CTT",2550,0.559,0.561
+"T4","NSC","PAT",6954,0.466,0.466
+"T4","radial glia","CTT",3283,0.624,0.623
+"T4","radial glia","PAT",577,0.551,0.551
+"T4","ventral progenitors and neurons","CTT",469,0.841,0.841
+"T4","ventral progenitors and neurons","PAT",30,0.781,0.781

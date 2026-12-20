@@ -1,0 +1,13 @@
+"day","genotype","root","lineage","branch","end_identity","cells_on_lineage","cells_only_this_lineage","curve_length"
+"T0","CTT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",5578,5578,110.854187416894
+"T0","PAT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",6023,6023,104.479765483678
+"T1","CTT","stem cells",1,"stem cells > NSC","NSC",7215,7215,84.142595402352
+"T1","PAT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",6630,6630,68.4657918797704
+"T2","CTT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",6486,6486,70.0306255263492
+"T2","PAT","stem cells",1,"stem cells > neuroectodermal-like cells > NSC","NSC",6108,6108,54.5939392819471
+"T3","CTT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC > G2M/S NPCs > radial glia > midbrain/hindbrain > mesenchymal-like cells","mesenchymal-like cells",9296,9296,131.170676929176
+"T3","PAT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC","NSC",10782,10782,96.2503783381068
+"T4","CTT","NSC",1,"NSC > G2M/S NPCs > radial glia > ventral progenitors and neurons > midbrain/hindbrain","midbrain/hindbrain",10268,4472,104.714878344836
+"T4","CTT","NSC",2,"NSC > mesenchymal-like cells","mesenchymal-like cells",6102,1133,94.9000754407794
+"T4","PAT","neuroectodermal-like cells",1,"neuroectodermal-like cells > NSC > G2M/S NPCs > radial glia > midbrain/hindbrain > ventral progenitors and neurons","ventral progenitors and neurons",8607,596,107.768486135327
+"T4","PAT","neuroectodermal-like cells",2,"neuroectodermal-like cells > NSC > G2M/S NPCs > mesenchymal-like cells","mesenchymal-like cells",8182,564,76.3250032554469
